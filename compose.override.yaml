@@ -1,0 +1,41 @@
+# Development: hot reload for both apps. Start with `docker compose up --build --watch`.
+services:
+  cms:
+    build:
+      target: dev
+    environment:
+      # Fills an empty database with sample content, once
+      SEED_SAMPLE_DATA: "true"
+    ports:
+      - "1337:1337"
+    volumes:
+      # Mounted both ways because the Strapi admin writes schemas and types back to disk.
+      - ./apps/cms/src:/app/src
+      - ./apps/cms/types:/app/types
+      - ./apps/cms/config:/app/config
+      - ./apps/cms/public/uploads:/app/public/uploads
+    develop:
+      watch:
+        - action: rebuild
+          path: ./apps/cms/package-lock.json
+
+  web:
+    build:
+      target: dev
+    ports:
+      - "3000:3000"
+    develop:
+      watch:
+        # Synced instead of mounted: file events do not cross a Windows bind mount.
+        - action: sync
+          initial_sync: true
+          path: ./apps/web/src
+          target: /app/src
+        - action: sync
+          initial_sync: true
+          path: ./apps/web/public
+          target: /app/public
+        - action: rebuild
+          path: ./apps/web/package-lock.json
+        - action: rebuild
+          path: ./apps/web/next.config.ts

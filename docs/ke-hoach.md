@@ -1,0 +1,134 @@
+# Kế hoạch thực hiện
+
+Website cá nhân gồm ba mảng: chụp ảnh (cưới, kỷ yếu, gia đình…), khóa học AI và thiết kế phần mềm. Có chatbot tư vấn ở góc màn hình.
+
+Làm lần lượt từng giai đoạn. Mỗi giai đoạn kết thúc bằng một bản chạy được để xem và duyệt rồi mới sang giai đoạn sau.
+
+## Nhận xét về yêu cầu
+
+| Vấn đề | Hướng xử lý |
+|---|---|
+| Ba dịch vụ khác nhau trên một trang dễ làm khách rối | Trang chủ dẫn bằng ảnh vì đó là thứ khách nhìn thấy đầu tiên. Khóa học và phần mềm nằm trên nền sáng để tách khỏi phần ảnh. Mỗi mảng có trang riêng để chạy quảng cáo và lên Google. |
+| Trang tham khảo chỉ làm về ảnh, đầu trang không có chữ | Giữ bố cục: slider tràn viền, ảnh khung vòm, logo ở giữa menu. Thêm một câu nói rõ ba dịch vụ. Không dùng lại ảnh, chữ hay logo của họ. |
+| Website ảnh dễ nặng | Ảnh tự thu nhỏ theo màn hình, tải dần khi cuộn. Khi chạy thật, ảnh lưu ở kho riêng thay vì trên máy chủ Strapi. |
+| Next.js và Strapi là hai ứng dụng | Strapi cần một máy chủ chạy liên tục. Trang web có bộ nhớ đệm nên vẫn xem được các trang đã lưu khi Strapi tạm dừng. |
+| Chatbot công khai có thể bị lạm dụng và tốn tiền | Giới hạn số tin mỗi khách, đặt hạn mức chi tiêu, luôn có đường chuyển sang Zalo và điện thoại. |
+| Có số điện thoại và ảnh của khách | Form có dòng đồng ý và trang chính sách bảo mật. Chỉ đăng ảnh và nhận xét khi khách đã cho phép. |
+
+## Các giai đoạn
+
+### 0. Khung dự án và wireframe
+
+- [x] Tạo `apps/web` (Next.js) và `apps/cms` (Strapi)
+- [x] Wireframe 6 trang, có bản điện thoại, chatbot bấm thử được
+- [x] Kế hoạch và tài liệu kiến trúc
+- [x] Chạy bằng Docker: web, Strapi và PostgreSQL
+
+### 1. Nền giao diện
+
+- [x] Năm bảng màu, mặc định nền sáng, chọn trong Strapi
+- [x] Logo HDMI và biểu tượng tab trình duyệt
+- [x] Header, menu điện thoại, footer, nút
+- [x] GitHub Actions: tự kiểm tra lint và build mỗi lần đẩy mã
+
+Xong khi: mở được khung trang đúng màu, đúng font trên máy tính và điện thoại; đổi màu trong Strapi thì web đổi theo.
+
+### 2. Nội dung trong Strapi
+
+- [x] Cài đặt chung: màu, tên, liên hệ, SEO mặc định
+- [x] Các loại nội dung còn lại trong [kien-truc.md](kien-truc.md), nhãn tiếng Việt
+- [x] Phân quyền: khách không đọc được dữ liệu liên hệ
+- [x] Tắt chức năng người lạ tự đăng ký tài khoản qua API
+- [x] Dữ liệu mẫu để dựng giao diện
+- [x] Kết nối Next.js với Strapi; sửa nội dung thì trang tự cập nhật
+
+Xong khi: bạn tự sửa một dòng chữ trong Strapi và thấy nó đổi trên web.
+
+### 3. Trang chủ
+
+- [x] Hero và dải ảnh: nút chuyển ảnh sát mép trái, phải; dãy chấm ở giữa cạnh dưới
+- [x] Hero tự chuyển ảnh sau 7 giây, chữ trượt nhẹ từ dưới lên; dừng khi khách tự chọn ảnh hoặc bấm nút dừng
+- [x] Nút quay lại đầu trang khi cuộn xuống quá một màn hình
+- [x] Giới thiệu, chụp ảnh, khóa học, phần mềm, nhận xét
+- [x] Phần chưa có nội dung tự ẩn
+
+Xong khi: trang chủ giống wireframe, toàn bộ nội dung lấy từ Strapi.
+
+### 4. Trang con và form liên hệ
+
+- [x] Chụp ảnh: lọc theo loại, bảng giá, câu hỏi thường gặp
+- [x] Chi tiết bộ ảnh: xem ảnh lớn, lướt qua lại
+- [x] Khóa học AI: nội dung, lịch khai giảng
+- [x] Phần mềm: dự án, cách làm việc
+- [x] Liên hệ: form đổi trường theo dịch vụ, lưu vào Strapi, chống thư rác
+- [ ] Báo khách mới qua Telegram: đã viết, chờ bạn tạo bot để bật và thử
+
+Xong khi: gửi thử form trên điện thoại, yêu cầu hiện trong Strapi và bạn nhận được thông báo.
+
+### 5. Chatbot AI
+
+- [x] Khung chat ở góc màn hình, chữ hiện dần khi trả lời
+- [x] Trả lời dựa trên bảng giá, lịch học, câu hỏi thường gặp trong Strapi; không biết thì mời để lại số
+- [x] Form để lại số ngay trong khung chat
+- [x] Giới hạn số tin, hạn mức chi tiêu, phương án khi AI lỗi
+- [x] Bộ 18 câu hỏi thử và công cụ tự bắt giá bịa
+- [ ] Chạy bộ câu hỏi với AI thật để chọn mô hình (cần khóa API của bạn)
+
+Xong khi: chatbot trả lời đúng bộ câu hỏi thử và không tự bịa giá.
+
+### 6. SEO, tốc độ và kiểm tra
+
+- [x] Tiêu đề, mô tả, ảnh chia sẻ, sitemap, dữ liệu có cấu trúc
+- [x] Kiểm tra tốc độ, bàn phím, độ tương phản, các cỡ màn hình
+- [x] Trang chính sách bảo mật, trang 404
+
+Xong khi: trang chủ đạt từ 90 điểm Lighthouse trên điện thoại ở cả bốn mục.
+
+### 7. Đưa lên mạng
+
+- [ ] Máy chủ chạy Docker, dùng `compose.prod.yaml`
+- [ ] Kho lưu ảnh, tên miền, HTTPS, sao lưu hằng ngày
+- [ ] Hướng dẫn ngắn: thêm bộ ảnh, mở lớp mới, xem khách liên hệ
+
+Xong khi: website chạy trên tên miền của bạn và đã khôi phục thử được một bản sao lưu.
+
+## Cần bạn quyết định
+
+**Đã chốt**
+
+1. Bảng màu mặc định: nền sáng. Đổi được trong Strapi.
+2. Tên thương hiệu: HDMI. Logo ở [logo/index.html](logo/index.html).
+
+**Nội dung thật, thay cho nội dung mẫu**
+
+3. Thứ tự các phần trên trang chủ, có bỏ hay thêm phần nào không.
+4. Khoảng 30–50 ảnh đẹp nhất, đủ loại cưới, kỷ yếu, gia đình.
+5. Đoạn giới thiệu bản thân và khu vực nhận chụp.
+6. Giá các gói: hiện công khai hay ghi "Liên hệ".
+7. Tên khóa học, thời lượng, học phí. Ba khóa hiện có chỉ là ví dụ.
+8. Đọc lại trang `/chinh-sach-bao-mat`, vì đó là lời cam kết của bạn với khách.
+
+**Để bật chatbot và thông báo**
+
+9. Khóa API của Anthropic và mô hình muốn dùng, xem phần chi phí bên dưới.
+10. Bot Telegram để nhận thông báo khách mới, hoặc chọn kênh khác.
+
+**Trước giai đoạn 7**
+
+11. Tên miền và máy chủ.
+
+## Chi phí AI của chatbot
+
+Ước tính cho 1.000 cuộc trò chuyện, theo giá API của Anthropic lưu ngày 10/12/2026.
+
+| Mô hình | Giá mỗi 1 triệu token (vào / ra) | Khoảng cho 1.000 cuộc |
+|---|---|---|
+| Claude Opus 5.6 | $4 / $20 | $163 |
+| Claude Sonnet 5.6 | $2 / $10 | $82 |
+| Claude Haiku 5.5 | $0,10 / $0,50 | $4 |
+
+Giả định: mỗi cuộc 6 lượt hỏi đáp, mỗi lượt gửi 4.800 token và nhận 400 token, chưa tính giảm giá nhờ bộ nhớ đệm. Đây vẫn là ước tính, số thật chỉ đo được khi chạy bộ câu hỏi thử với khóa API.
+
+Hạn mức mặc định là 200 câu trả lời mỗi ngày cho cả website. Theo cùng giả định, ngày kín hạn mức tốn khoảng $5,4 với Opus, $2,7 với Sonnet và $0,13 với Haiku. Nên đặt thêm hạn mức chi tiêu hằng tháng trong trang quản lý của Anthropic.
+
+Mặc định dùng Opus 5.6. Tên mô hình nằm trong biến môi trường nên đổi không cần sửa mã. Opus 5.6 yêu cầu Anthropic lưu dữ liệu 30 ngày, trang chính sách bảo mật đã ghi điều này.

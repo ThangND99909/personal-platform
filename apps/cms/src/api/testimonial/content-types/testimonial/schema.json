@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "testimonials",
+  "info": {
+    "singularName": "testimonial",
+    "pluralName": "testimonials",
+    "displayName": "Nhận xét",
+    "description": "Chỉ hiện trên web khi đã đánh dấu khách cho phép"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "customerName": {
+      "type": "string",
+      "maxLength": 60,
+      "required": true
+    },
+    "customerDetail": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "quote": {
+      "type": "text",
+      "maxLength": 500,
+      "required": true
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "service": {
+      "type": "enumeration",
+      "enum": [
+        "Chụp ảnh",
+        "Khóa học AI",
+        "Phần mềm"
+      ]
+    },
+    "consentGiven": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

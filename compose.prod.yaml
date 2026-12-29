@@ -1,0 +1,27 @@
+# Production. Start with:
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+# Ports are bound to localhost only: put a reverse proxy with HTTPS in front.
+services:
+  db:
+    restart: unless-stopped
+
+  cms:
+    build:
+      target: prod
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:1337:1337"
+    volumes:
+      - cms-uploads:/app/public/uploads
+
+  web:
+    build:
+      target: prod
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  cms-uploads:

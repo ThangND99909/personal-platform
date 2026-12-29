@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" data-palette="sang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe: Trang chủ</title>
+<link rel="stylesheet" href="assets/wireframe.css">
+</head>
+<body class="over-hero" data-page="index.html">
+<div id="site-head"></div>
+
+<main>
+  <section class="hero" aria-label="Ảnh nổi bật">
+    <div class="slide">
+      <div class="ph" data-shot="Ảnh cưới ngoại cảnh lúc hoàng hôn, khổ ngang"></div>
+      <div class="slide-copy"><div class="wrap">
+        <h1>Chụp ảnh cưới, kỷ yếu.<br>Dạy AI. Làm phần mềm.</h1>
+        <p>Xem ảnh đã chụp, lịch khai giảng và các dự án đã làm, rồi chọn cách liên hệ tiện nhất.</p>
+        <div class="btn-row"><a class="btn" href="lien-he.html">Đặt lịch chụp</a><a class="btn ghost" href="chup-anh.html">Xem bộ ảnh</a></div>
+      </div></div>
+    </div>
+    <div class="slide">
+      <div class="ph t2" data-shot="Ảnh kỷ yếu cả lớp ở sân trường, khổ ngang"></div>
+      <div class="slide-copy"><div class="wrap">
+        <p class="display">Kỷ yếu của lớp bạn</p>
+        <p>Chụp tại trường, ngoại cảnh hoặc theo chủ đề lớp chọn.</p>
+        <div class="btn-row"><a class="btn" href="chup-anh.html">Xem ảnh kỷ yếu</a></div>
+      </div></div>
+    </div>
+    <div class="slide">
+      <div class="ph t3" data-shot="Ảnh lớp học AI đang thực hành, khổ ngang"></div>
+      <div class="slide-copy"><div class="wrap">
+        <p class="display">Học dùng AI vào việc thật</p>
+        <p>Ba khóa cho người mới, dân văn phòng và người muốn lập trình.</p>
+        <div class="btn-row"><a class="btn" href="khoa-hoc-ai.html">Xem lịch khai giảng</a></div>
+      </div></div>
+    </div>
+    <div class="slide">
+      <div class="ph t6" data-shot="Ảnh chụp màn hình phần mềm trên laptop, khổ ngang"></div>
+      <div class="slide-copy"><div class="wrap">
+        <p class="display">Phần mềm theo cách bạn làm việc</p>
+        <p>Website, phần mềm quản lý và chatbot cho cửa hàng, công ty nhỏ.</p>
+        <div class="btn-row"><a class="btn" href="phan-mem.html">Xem dự án</a></div>
+      </div></div>
+    </div>
+  </section>
+  <p class="note after-hero"><b>Hero.</b> Trang tham khảo chỉ có ảnh, không có chữ. Ở đây thêm một câu nói rõ ba dịch vụ vì khách mới chưa biết bạn làm gì. Nội dung từng ảnh lấy từ Strapi: Trang chủ → Ảnh đầu trang.</p>
+
+  <section class="section" id="gioi-thieu"><div class="wrap">
+    <h2 class="center" style="margin-bottom:2.5rem">Xin chào!</h2>
+    <div class="intro">
+      <div class="ph arch t4" data-shot="Chân dung của bạn, khổ dọc 4:5"></div>
+      <div>
+        <p class="display ribbon">Mình là [Tên bạn]</p>
+        <div class="stack prose">
+          <p>Hai, ba câu giới thiệu: bạn làm nghề này từ khi nào, vì sao vừa cầm máy ảnh vừa viết phần mềm.</p>
+          <p>Một chi tiết đời thường để khách thấy gần gũi trước khi gặp.</p>
+          <p>Khu vực nhận chụp và cách làm việc từ xa cho khóa học, phần mềm.</p>
+        </div>
+      </div>
+    </div>
+    <div class="intro">
+      <div class="ph arch t2" data-shot="Ảnh hậu trường lúc bạn đang chụp, khổ dọc 4:5"></div>
+      <div>
+        <p class="display ribbon">Phong cách</p>
+        <div class="stack prose">
+          <p>Mô tả ảnh của bạn trông thế nào: màu, ánh sáng, tạo dáng hay bắt khoảnh khắc.</p>
+          <p>Khách hợp với bạn là ai, và một buổi chụp với bạn diễn ra ra sao.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <p class="note"><b>Giới thiệu.</b> Giữ khung vòm và dải tên đè lên ảnh như trang tham khảo. Các đoạn chữ hiện là gợi ý nội dung, cần bạn viết. Strapi: Trang chủ → Giới thiệu.</p>
+
+  <section class="section" id="chup-anh" style="border-top:1px solid var(--line)"><div class="wrap">
+    <div class="center stack">
+      <h2>Chụp ảnh</h2>
+      <p class="script">giữ lại những ngày chỉ có một lần</p>
+      <div class="btn-row"><a class="btn" href="lien-he.html">Đặt lịch chụp</a><a class="btn ghost" href="chup-anh.html#bang-gia">Xem bảng giá</a></div>
+    </div>
+    <div class="cats">
+      <a class="cat" href="chup-anh.html"><div class="ph arch" data-shot="Cưới, khổ dọc"></div><strong>Ảnh cưới</strong><span>Ngoại cảnh, studio, ngày cưới</span></a>
+      <a class="cat" href="chup-anh.html"><div class="ph arch t2" data-shot="Kỷ yếu, khổ dọc"></div><strong>Kỷ yếu</strong><span>Lớp, nhóm, cá nhân</span></a>
+      <a class="cat" href="chup-anh.html"><div class="ph arch t5" data-shot="Cặp đôi, khổ dọc"></div><strong>Cặp đôi</strong><span>Hẹn hò, kỷ niệm, cầu hôn</span></a>
+      <a class="cat" href="chup-anh.html"><div class="ph arch t4" data-shot="Gia đình, khổ dọc"></div><strong>Gia đình</strong><span>Tại nhà hoặc ngoài trời</span></a>
+      <a class="cat sq" href="chup-anh.html"><div class="ph t5" data-shot="Mẹ bầu, vuông"></div><strong>Mẹ bầu và bé</strong></a>
+      <a class="cat sq" href="chup-anh.html"><div class="ph t3" data-shot="Chân dung, vuông"></div><strong>Chân dung, hồ sơ</strong></a>
+      <a class="cat sq" href="chup-anh.html"><div class="ph t6" data-shot="Sự kiện, vuông"></div><strong>Sự kiện</strong></a>
+      <a class="cat sq" href="chup-anh.html"><div class="ph t4" data-shot="Sản phẩm, vuông"></div><strong>Sản phẩm, thương hiệu</strong></a>
+    </div>
+  </div></section>
+  <p class="note"><b>Loại ảnh.</b> Bốn khung vòm cho dịch vụ chính, bốn ô vuông cho dịch vụ phụ. Tên đặt dưới ảnh để luôn đọc được. Strapi: Loại chụp, sắp thứ tự bằng số.</p>
+
+  <section class="section paper" id="khoa-hoc-ai"><div class="wrap">
+    <div class="stack prose">
+      <h2>Khóa học AI</h2>
+      <p>Lớp nhỏ, thực hành trên việc bạn đang làm. Tên khóa, thời lượng và lịch dưới đây là ví dụ.</p>
+    </div>
+    <div class="rows">
+      <article class="row"><div><h3>AI cho người mới</h3><p class="soft">Dùng trợ lý AI để viết, tìm hiểu và sắp xếp công việc hằng ngày.</p></div><dl><dt>Dành cho</dt><dd>Chưa từng dùng AI</dd></dl><dl><dt>Khai giảng</dt><dd>Ngày/tháng</dd></dl><a class="btn" href="khoa-hoc-ai.html">Xem khóa</a></article>
+      <article class="row"><div><h3>AI cho công việc văn phòng</h3><p class="soft">Báo cáo, bảng tính, thuyết trình và tự động hóa việc lặp lại.</p></div><dl><dt>Dành cho</dt><dd>Nhân viên, chủ cửa hàng</dd></dl><dl><dt>Khai giảng</dt><dd>Ngày/tháng</dd></dl><a class="btn" href="khoa-hoc-ai.html">Xem khóa</a></article>
+      <article class="row"><div><h3>Lập trình cùng AI</h3><p class="soft">Tự làm một website hoặc công cụ nhỏ, có người kèm.</p></div><dl><dt>Dành cho</dt><dd>Sinh viên, người chuyển nghề</dd></dl><dl><dt>Khai giảng</dt><dd>Ngày/tháng</dd></dl><a class="btn" href="khoa-hoc-ai.html">Xem khóa</a></article>
+    </div>
+  </div></section>
+  <p class="note after-hero"><b>Khóa học.</b> Từ đây đổi nền để khách nhận ra đã sang mảng công nghệ. Strapi: Khóa học, mỗi khóa có nhiều đợt khai giảng; trang chủ tự lấy đợt gần nhất.</p>
+
+  <section class="section paper" id="phan-mem" style="border-top:1px solid var(--paper-line)"><div class="wrap split">
+    <div class="stack">
+      <h2>Thiết kế phần mềm</h2>
+      <ul class="svc">
+        <li><h3>Website, landing page</h3><p class="soft">Giới thiệu dịch vụ, nhận đặt lịch, tự sửa nội dung.</p></li>
+        <li><h3>Phần mềm quản lý</h3><p class="soft">Đơn hàng, lịch hẹn, khách hàng, báo cáo.</p></li>
+        <li><h3>Chatbot, tích hợp AI</h3><p class="soft">Trả lời khách trên website bằng dữ liệu của bạn.</p></li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="phan-mem.html">Xem dự án</a><button class="btn ghost" type="button" data-open-chat>Thử chatbot trên trang này</button></div>
+    </div>
+    <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="ph t6" data-shot="Ảnh màn hình dự án tiêu biểu nhất"></div></div>
+  </div></section>
+  <p class="note after-hero"><b>Phần mềm.</b> Chatbot ở góc màn hình cũng là sản phẩm mẫu, nên có nút mời khách thử ngay. Strapi: Dịch vụ phần mềm và Dự án (đánh dấu "nổi bật").</p>
+
+  <section class="section"><div class="wrap">
+    <h2>Khách nói gì</h2>
+    <div class="quotes">
+      <blockquote class="quote" style="margin:0"><p>Nhận xét thật của cô dâu chú rể, hai đến ba câu.</p><footer>Tên khách, chụp ảnh cưới</footer></blockquote>
+      <blockquote class="quote" style="margin:0"><p>Nhận xét thật của học viên: trước và sau khóa học làm được gì.</p><footer>Tên học viên, khóa AI</footer></blockquote>
+      <blockquote class="quote" style="margin:0"><p>Nhận xét thật của khách làm phần mềm: tiết kiệm được việc gì.</p><footer>Tên khách, đơn vị</footer></blockquote>
+    </div>
+  </div></section>
+  <p class="note"><b>Nhận xét.</b> Chỉ đăng nhận xét thật và đã xin phép. Nếu chưa có đủ, phần này tự ẩn. Strapi: Nhận xét.</p>
+
+  <section class="slider" aria-label="Dải ảnh"><div class="strip" tabindex="0">
+    <div class="ph" data-shot="Ảnh cưới đẹp nhất, khổ ngang"></div>
+    <div class="ph t2" data-shot="Ảnh kỷ yếu, khổ ngang"></div>
+    <div class="ph t5" data-shot="Ảnh cặp đôi, khổ ngang"></div>
+    <div class="ph t4" data-shot="Ảnh gia đình, khổ ngang"></div>
+  </div></section>
+
+  <section class="section" id="lien-he"><div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <h2>Kể mình nghe bạn cần gì</h2>
+      <p>Để lại thông tin, mình sẽ gọi hoặc nhắn Zalo lại. Nếu gấp, bấm gọi hoặc hỏi ngay trong khung chat.</p>
+      <div class="btn-row"><button class="btn ghost" type="button" data-open-chat>Hỏi trong khung chat</button></div>
+    </div>
+    <div data-lead-form="anh"></div>
+  </div></section>
+  <p class="note"><b>Form.</b> Hai trường giữa đổi theo dịch vụ khách chọn. Yêu cầu lưu vào Strapi: Khách liên hệ, kèm trang gửi và dịch vụ.</p>
+</main>
+
+<div id="site-foot"></div>
+<script src="assets/wireframe.js"></script>
+</body>
+</html>

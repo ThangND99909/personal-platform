@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leads",
+  "info": {
+    "singularName": "lead",
+    "pluralName": "leads",
+    "displayName": "Khách liên hệ",
+    "description": "Yêu cầu gửi từ form và khung chat"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "maxLength": 80,
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "maxLength": 20,
+      "required": true
+    },
+    "service": {
+      "type": "enumeration",
+      "enum": [
+        "Chụp ảnh",
+        "Khóa học AI",
+        "Phần mềm"
+      ],
+      "required": true
+    },
+    "details": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "message": {
+      "type": "text",
+      "maxLength": 1000
+    },
+    "page": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "channel": {
+      "type": "enumeration",
+      "enum": [
+        "Form",
+        "Khung chat"
+      ],
+      "required": true,
+      "default": "Form"
+    },
+    "consentedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "progress": {
+      "type": "enumeration",
+      "enum": [
+        "Mới",
+        "Đã liên hệ",
+        "Hoàn thành",
+        "Không phù hợp"
+      ],
+      "required": true,
+      "default": "Mới"
+    },
+    "note": {
+      "type": "text",
+      "maxLength": 1000
+    }
+  }
+}

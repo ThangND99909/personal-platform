@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "faqs",
+  "info": {
+    "singularName": "faq",
+    "pluralName": "faqs",
+    "displayName": "Câu hỏi thường gặp",
+    "description": "Hiện trên web và dùng cho chatbot"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "question": {
+      "type": "string",
+      "maxLength": 160,
+      "required": true
+    },
+    "answer": {
+      "type": "text",
+      "maxLength": 1200,
+      "required": true
+    },
+    "service": {
+      "type": "enumeration",
+      "enum": [
+        "Chung",
+        "Chụp ảnh",
+        "Khóa học AI",
+        "Phần mềm"
+      ],
+      "required": true,
+      "default": "Chung"
+    },
+    "showOnSite": {
+      "type": "boolean",
+      "default": true
+    },
+    "useInChatbot": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

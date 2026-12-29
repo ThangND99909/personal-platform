@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_home_slides",
+  "info": {
+    "displayName": "Ảnh đầu trang"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "text",
+      "maxLength": 80,
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "primaryLabel": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "primaryUrl": {
+      "type": "string",
+      "maxLength": 200,
+      "regex": "^(/|https://).*"
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "maxLength": 200,
+      "regex": "^(/|https://).*"
+    }
+  }
+}

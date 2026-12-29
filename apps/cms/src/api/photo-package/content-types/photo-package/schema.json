@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "photo_packages",
+  "info": {
+    "singularName": "photo-package",
+    "pluralName": "photo-packages",
+    "displayName": "Gói chụp",
+    "description": "Bảng giá chụp ảnh, chatbot cũng đọc mục này"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "maxLength": 60,
+      "required": true
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::photo-category.photo-category"
+    },
+    "price": {
+      "type": "integer",
+      "min": 0
+    },
+    "isStartingPrice": {
+      "type": "boolean",
+      "default": false
+    },
+    "benefits": {
+      "type": "text",
+      "maxLength": 1000,
+      "required": true
+    },
+    "highlighted": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

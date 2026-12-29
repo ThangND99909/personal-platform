@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_course_intakes",
+  "info": {
+    "displayName": "Đợt khai giảng"
+  },
+  "options": {},
+  "attributes": {
+    "startDate": {
+      "type": "date",
+      "required": true
+    },
+    "schedule": {
+      "type": "string",
+      "maxLength": 80,
+      "required": true
+    },
+    "format": {
+      "type": "enumeration",
+      "enum": [
+        "Trực tuyến",
+        "Trực tiếp"
+      ],
+      "required": true,
+      "default": "Trực tuyến"
+    }
+  }
+}

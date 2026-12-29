@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" data-palette="sang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe: Chi tiết bộ ảnh</title>
+<link rel="stylesheet" href="assets/wireframe.css">
+</head>
+<body data-page="bo-anh.html">
+<div id="site-head"></div>
+
+<main>
+  <div class="wrap page-head">
+    <p><a href="chup-anh.html">Tất cả bộ ảnh</a></p>
+    <h1>Tên bộ ảnh cưới</h1>
+    <p>Hai, ba câu kể về cặp đôi và buổi chụp.</p>
+    <dl class="kv"><div><dt>Loại</dt><dd>Ảnh cưới ngoại cảnh</dd></div><div><dt>Địa điểm</dt><dd>Tên địa điểm</dd></div><div><dt>Thời gian</dt><dd>Tháng/năm</dd></div></dl>
+  </div>
+
+  <section class="wrap" aria-label="Ảnh trong bộ">
+    <div class="gallery">
+      <button class="w6" type="button"><div class="ph" data-shot="Ảnh mở đầu, ngang toàn khung"></div></button>
+      <button class="w3" type="button"><div class="ph t5" data-shot="Khoảnh khắc nhìn nhau"></div></button>
+      <button class="w3" type="button"><div class="ph t4" data-shot="Chi tiết váy, hoa, nhẫn"></div></button>
+      <button type="button"><div class="ph t2" data-shot="Ảnh dọc 1"></div></button>
+      <button type="button"><div class="ph t3" data-shot="Ảnh dọc 2"></div></button>
+      <button type="button"><div class="ph t6" data-shot="Ảnh dọc 3"></div></button>
+      <button class="w6" type="button"><div class="ph t5" data-shot="Ảnh kết, ngang toàn khung"></div></button>
+    </div>
+  </section>
+  <p class="note after-hero"><b>Bộ ảnh.</b> Bấm vào ảnh để phóng to. Bản thật có lướt trái phải và tải dần khi cuộn để trang nhẹ. Strapi: tải nhiều ảnh một lần, kéo thả thứ tự.</p>
+
+  <section class="section"><div class="wrap split">
+    <div class="stack"><h2>Muốn chụp một bộ như thế này?</h2><p>Form liên hệ sẽ ghi sẵn tên bộ ảnh để bạn không phải mô tả lại.</p><a class="btn" href="lien-he.html">Đặt lịch chụp</a></div>
+    <a class="cat" href="bo-anh.html"><div class="ph t2" style="aspect-ratio:16/9" data-shot="Ảnh bìa bộ kế tiếp"></div><strong>Xem bộ kế tiếp: tên bộ ảnh</strong></a>
+  </div></section>
+</main>
+
+<dialog class="light" aria-label="Xem ảnh lớn"><div data-view></div><button class="btn" type="button" data-close>Đóng</button></dialog>
+<div id="site-foot"></div>
+<script src="assets/wireframe.js"></script>
+</body>
+</html>

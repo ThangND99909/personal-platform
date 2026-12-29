@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/*
+ * Colour themes, picked in Strapi under the site settings.
+ * The --alt-* values colour the contrasting sections (courses, software) through tone-alt.
+ */
+:root,
+[data-theme="sang"] {
+  color-scheme: light;
+  --alt-scheme: dark;
+  --bg: #eaf0f2;
+  --bg-deep: #0e2430;
+  --ink: #14303f;
+  --ink-soft: #456070;
+  --head: #1c5a73;
+  --accent: #f0b429;
+  --on-accent: #14303f;
+  --line: rgb(20 48 63 / 0.2);
+  --alt-bg: #14303f;
+  --alt-ink: #eef4f6;
+  --alt-ink-soft: #b4c7d0;
+  --alt-head: #f0b429;
+  --alt-line: rgb(238 244 246 / 0.22);
+}
+
+[data-theme="rung"] {
+  color-scheme: dark;
+  --alt-scheme: light;
+  --bg: #21473b;
+  --bg-deep: #18362d;
+  --ink: #f3f1e7;
+  --ink-soft: #c9d5cb;
+  --head: #edb04a;
+  --accent: #e8a93c;
+  --on-accent: #1d2a22;
+  --line: rgb(243 241 231 / 0.24);
+  --alt-bg: #eef1ea;
+  --alt-ink: #1b2f28;
+  --alt-ink-soft: #4c6058;
+  --alt-head: #21473b;
+  --alt-line: rgb(27 47 40 / 0.2);
+}
+
+[data-theme="man"] {
+  color-scheme: dark;
+  --alt-scheme: light;
+  --bg: #43202f;
+  --bg-deep: #331723;
+  --ink: #f8ecea;
+  --ink-soft: #dcc3c4;
+  --head: #f4ad96;
+  --accent: #f2a48b;
+  --on-accent: #35151f;
+  --line: rgb(248 236 234 / 0.24);
+  --alt-bg: #f7efee;
+  --alt-ink: #36202a;
+  --alt-ink-soft: #6d525c;
+  --alt-head: #7c2f42;
+  --alt-line: rgb(54 32 42 / 0.2);
+}
+
+[data-theme="troi"] {
+  color-scheme: light;
+  --alt-scheme: light;
+  --bg: #b8e0f6;
+  --bg-deep: #0b3556;
+  --ink: #0c2f49;
+  --ink-soft: #2f556f;
+  --head: #0d5283;
+  --accent: #ff8a5c;
+  --on-accent: #33130a;
+  --line: rgb(12 47 73 / 0.24);
+  --alt-bg: #ffffff;
+  --alt-ink: #0c2f49;
+  --alt-ink-soft: #3f627a;
+  --alt-head: #0d5283;
+  --alt-line: rgb(12 47 73 / 0.18);
+}
+
+[data-theme="lam"] {
+  color-scheme: dark;
+  --alt-scheme: light;
+  --bg: #2e5ac0;
+  --bg-deep: #10235c;
+  --ink: #ffffff;
+  --ink-soft: #d6e2ff;
+  --head: #ffe45c;
+  --accent: #ffe45c;
+  --on-accent: #10235c;
+  --line: rgb(255 255 255 / 0.3);
+  --alt-bg: #f1f5ff;
+  --alt-ink: #10235c;
+  --alt-ink-soft: #46588f;
+  --alt-head: #2e5ac0;
+  --alt-line: rgb(16 35 92 / 0.18);
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-display: var(--font-josefin), var(--font-be-vietnam), sans-serif;
+  --font-script: var(--font-charm), cursive;
+
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-head: var(--head);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+}
+
+@utility wrap {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* Swaps the palette for a whole section; everything inside follows. */
+@utility tone-alt {
+  color-scheme: var(--alt-scheme);
+  --bg: var(--alt-bg);
+  --ink: var(--alt-ink);
+  --ink-soft: var(--alt-ink-soft);
+  --head: var(--alt-head);
+  --line: var(--alt-line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* White paper in every theme, used by the chat window. */
+@utility tone-paper {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1b2723;
+  --ink-soft: #55645d;
+  --head: #1b2723;
+  --line: #87968f;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@utility title-1 {
+  font-family: var(--font-josefin), var(--font-be-vietnam), sans-serif;
+  font-size: clamp(1.75rem, 5vw, 3.9rem);
+  font-weight: 300;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@utility title-2 {
+  font-family: var(--font-josefin), var(--font-be-vietnam), sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--head);
+  text-wrap: balance;
+}
+
+@utility title-3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@utility arch {
+  border-radius: 999px 999px 0 0;
+}
+
+/* The new photo fades in on top; the old one stays underneath until that is done. */
+@utility hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  &[data-active] {
+    z-index: 1;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0s 1s;
+    &[data-active] {
+      transition: opacity 1s;
+    }
+  }
+}
+
+/* Slide text: leaves quickly, then the new text rises line by line (--rise-order: 0, 1, 2). */
+@utility hero-rise {
+  opacity: 0;
+  translate: 0 1.75rem;
+  [data-active] & {
+    opacity: 1;
+    translate: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.3s,
+      translate 0s 0.3s;
+    [data-active] & {
+      transition: 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: calc(0.35s + var(--rise-order, 0) * 0.12s);
+      transition-property: opacity, translate;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--head);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

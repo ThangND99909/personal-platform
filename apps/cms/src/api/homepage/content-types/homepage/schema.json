@@ -1,0 +1,47 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Trang chủ",
+    "description": "Ảnh đầu trang, giới thiệu và dải ảnh"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "heroSlides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.slide",
+      "max": 6
+    },
+    "greeting": {
+      "type": "string",
+      "maxLength": 40,
+      "default": "Xin chào!"
+    },
+    "stories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.story",
+      "max": 3
+    },
+    "photoTagline": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "courseIntro": {
+      "type": "text",
+      "maxLength": 300
+    },
+    "photoStrip": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

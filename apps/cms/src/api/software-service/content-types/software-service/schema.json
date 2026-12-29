@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "software_services",
+  "info": {
+    "singularName": "software-service",
+    "pluralName": "software-services",
+    "displayName": "Dịch vụ phần mềm",
+    "description": "Các loại phần mềm nhận làm"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "maxLength": 60,
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 200,
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

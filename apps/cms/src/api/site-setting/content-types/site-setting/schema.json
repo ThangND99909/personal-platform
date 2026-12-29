@@ -1,0 +1,38 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Cài đặt chung",
+    "description": "Màu website, tên thương hiệu, liên hệ và SEO mặc định"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "theme": {
+      "type": "enumeration",
+      "enum": [
+        "Nền sáng, xanh đêm",
+        "Xanh rừng, vàng mù tạt",
+        "Mận chín, hồng đào",
+        "Xanh trời, cam san hô",
+        "Xanh lam, vàng chanh"
+      ],
+      "default": "Nền sáng, xanh đêm",
+      "required": true
+    },
+    "brandName": { "type": "string", "required": true, "maxLength": 60 },
+    "tagline": { "type": "text", "maxLength": 200 },
+    "phone": { "type": "string", "maxLength": 20 },
+    "zalo": { "type": "string", "maxLength": 20 },
+    "email": { "type": "email" },
+    "area": { "type": "string", "maxLength": 120 },
+    "replyHours": { "type": "string", "maxLength": 120 },
+    "facebookUrl": { "type": "string", "regex": "^https://.+" },
+    "instagramUrl": { "type": "string", "regex": "^https://.+" },
+    "seoTitle": { "type": "string", "required": true, "maxLength": 70 },
+    "seoDescription": { "type": "text", "required": true, "maxLength": 170 }
+  }
+}

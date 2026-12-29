@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" data-palette="sang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe: Chụp ảnh</title>
+<link rel="stylesheet" href="assets/wireframe.css">
+</head>
+<body data-page="chup-anh.html">
+<div id="site-head"></div>
+
+<main>
+  <div class="wrap page-head">
+    <h1>Bộ ảnh đã chụp</h1>
+    <p>Mỗi bộ là một buổi chụp thật. Chọn loại ảnh bạn quan tâm để xem nhanh hơn.</p>
+  </div>
+
+  <section class="wrap" aria-label="Danh sách bộ ảnh">
+    <div class="chips">
+      <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-filter="cuoi" aria-pressed="false">Cưới</button>
+      <button type="button" data-filter="kyyeu" aria-pressed="false">Kỷ yếu</button>
+      <button type="button" data-filter="capdoi" aria-pressed="false">Cặp đôi</button>
+      <button type="button" data-filter="giadinh" aria-pressed="false">Gia đình</button>
+    </div>
+    <div class="albums">
+      <a class="cat" data-cat="cuoi" href="bo-anh.html"><div class="ph" data-shot="Ảnh bìa bộ cưới, dọc"></div><strong>Tên bộ ảnh cưới</strong><span>Địa điểm, tháng/năm</span></a>
+      <a class="cat wide" data-cat="kyyeu" href="bo-anh.html"><div class="ph t2" data-shot="Ảnh bìa kỷ yếu, ngang"></div><strong>Tên lớp, tên trường</strong><span>Địa điểm, tháng/năm</span></a>
+      <a class="cat wide" data-cat="giadinh" href="bo-anh.html"><div class="ph t4" data-shot="Ảnh bìa gia đình, ngang"></div><strong>Tên bộ ảnh gia đình</strong><span>Địa điểm, tháng/năm</span></a>
+      <a class="cat" data-cat="capdoi" href="bo-anh.html"><div class="ph t5" data-shot="Ảnh bìa cặp đôi, dọc"></div><strong>Tên bộ ảnh cặp đôi</strong><span>Địa điểm, tháng/năm</span></a>
+      <a class="cat" data-cat="kyyeu" href="bo-anh.html"><div class="ph t3" data-shot="Ảnh bìa kỷ yếu, dọc"></div><strong>Tên lớp, tên trường</strong><span>Địa điểm, tháng/năm</span></a>
+      <a class="cat wide" data-cat="cuoi" href="bo-anh.html"><div class="ph t6" data-shot="Ảnh bìa bộ cưới, ngang"></div><strong>Tên bộ ảnh cưới</strong><span>Địa điểm, tháng/năm</span></a>
+    </div>
+  </section>
+  <p class="note"><b>Bộ ảnh.</b> Lưới giữ đúng tỉ lệ dọc, ngang của ảnh bìa, không cắt mất người. Strapi: Bộ ảnh, thuộc một Loại chụp.</p>
+
+  <section class="section" id="bang-gia" style="border-top:1px solid var(--line)"><div class="wrap">
+    <h2>Bảng giá</h2>
+    <p class="soft prose">Tên gói và nội dung là ví dụ để xem bố cục. Giá thật do bạn nhập.</p>
+    <div class="plans">
+      <article class="plan"><h3>Gói cơ bản</h3><p class="price">0.000.000đ</p><ul><li>Thời gian chụp</li><li>Số ảnh chỉnh sửa</li><li>Số địa điểm</li></ul><a class="btn ghost" href="lien-he.html">Chọn gói này</a></article>
+      <article class="plan"><h3>Gói đầy đủ</h3><p class="price">0.000.000đ</p><ul><li>Thời gian chụp</li><li>Số ảnh chỉnh sửa</li><li>Số địa điểm</li><li>Trang phục, trang điểm</li></ul><a class="btn" href="lien-he.html">Chọn gói này</a></article>
+      <article class="plan"><h3>Theo yêu cầu</h3><p class="price">Liên hệ</p><ul><li>Lớp đông, chụp xa</li><li>Quay phim kèm chụp ảnh</li><li>In album, ảnh khổ lớn</li></ul><a class="btn ghost" href="lien-he.html">Nhận báo giá</a></article>
+    </div>
+  </div></section>
+  <p class="note"><b>Bảng giá.</b> Công khai giá hoặc ghi "Từ …" tùy bạn. Chatbot đọc cùng dữ liệu này nên giá luôn khớp với trang. Strapi: Gói chụp.</p>
+
+  <section class="section" style="border-top:1px solid var(--line)"><div class="wrap">
+    <h2>Từ lúc nhắn tin đến lúc nhận ảnh</h2>
+    <ol class="steps">
+      <li><h3>Trao đổi</h3><p class="soft">Ngày, địa điểm, phong cách bạn thích.</p></li>
+      <li><h3>Giữ lịch</h3><p class="soft">Xác nhận gói và đặt cọc.</p></li>
+      <li><h3>Chụp</h3><p class="soft">Có kế hoạch dự phòng nếu trời mưa.</p></li>
+      <li><h3>Nhận ảnh</h3><p class="soft">Chọn ảnh trên mạng, nhận bản đã chỉnh.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <h2>Câu hỏi thường gặp</h2>
+    <details open><summary>Trời mưa thì sao?</summary><p>Câu trả lời ngắn do bạn viết.</p></details>
+    <details><summary>Bao lâu thì nhận được ảnh?</summary><p>Câu trả lời ngắn do bạn viết.</p></details>
+    <details><summary>Có nhận chụp ở tỉnh khác không?</summary><p>Câu trả lời ngắn do bạn viết.</p></details>
+    <div class="btn-row" style="margin-top:2rem"><a class="btn" href="lien-he.html">Đặt lịch chụp</a><button class="btn ghost" type="button" data-open-chat>Hỏi câu khác</button></div>
+  </div></section>
+</main>
+
+<div id="site-foot"></div>
+<script src="assets/wireframe.js"></script>
+</body>
+</html>

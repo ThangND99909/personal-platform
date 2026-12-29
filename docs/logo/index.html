@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo HDMI</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Josefin+Sans:wght@300&display=swap");
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #eaf0f2; color: #14303f; font: 1rem/1.7 "Be Vietnam Pro", system-ui, sans-serif; }
+  main { width: min(1080px, 100% - 2.5rem); margin: auto; padding-block: 3rem 5rem; }
+  h1, h2 { font-family: "Josefin Sans", sans-serif; font-weight: 300; line-height: 1.25; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  h2 { font-size: 1.8rem; margin: 3.5rem 0 1rem; color: #1c5a73; }
+  p { max-width: 65ch; margin-top: 0.8rem; }
+  img { display: block; }
+  .hero { background: #fff; margin-top: 2rem; padding: clamp(2.5rem, 9vw, 6.5rem); display: grid; place-items: center; }
+  .hero img { width: min(560px, 100%); }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .five { grid-template-columns: repeat(5, 1fr); }
+  .five .tile { padding: 1.5rem; }
+  .tile { display: grid; place-items: center; min-height: 170px; padding: 2rem; }
+  .tile img { width: 100%; max-width: 190px; }
+  .sizes { display: flex; flex-wrap: wrap; align-items: end; gap: 2.5rem; background: #fff; padding: 2rem; }
+  figcaption { font-size: 0.9rem; margin-top: 0.6rem; color: #456070; }
+  figure { margin: 0; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Logo HDMI</h1>
+  <p>Chữ H và M có khoảng trống hình vòm, cùng hình với khung ảnh trên website. Chữ D là chính khung vòm đó xoay ngang. Chấm chữ I màu vàng là ống kính máy ảnh, cũng là đèn báo của một thiết bị đang chạy.</p>
+  <div class="hero"><img src="hdmi-nen-sang.svg" alt="Logo HDMI"></div>
+
+  <h2>Trên năm bảng màu</h2>
+  <div class="row five">
+    <div class="tile" style="background:#fff"><img src="hdmi-nen-sang.svg" alt="Trên nền sáng"></div>
+    <div class="tile" style="background:#21473b"><img src="hdmi-nen-toi.svg" alt="Trên nền xanh rừng"></div>
+    <div class="tile" style="background:#43202f"><img src="hdmi-nen-toi.svg" alt="Trên nền mận chín"></div>
+    <div class="tile" style="background:#b8e0f6"><img src="hdmi-nen-sang.svg" alt="Trên nền xanh trời"></div>
+    <div class="tile" style="background:#2e5ac0"><img src="hdmi-nen-toi.svg" alt="Trên nền xanh lam"></div>
+  </div>
+
+  <h2>Biểu tượng và cỡ nhỏ</h2>
+  <div class="sizes">
+    <figure><img src="bieu-tuong.svg" width="120" alt="Biểu tượng"><figcaption>Ảnh đại diện</figcaption></figure>
+    <figure><img src="bieu-tuong.svg" width="32" alt=""><figcaption>Tab trình duyệt</figcaption></figure>
+    <figure><img src="hdmi-nen-sang.svg" height="34" alt=""><figcaption>Trên menu</figcaption></figure>
+    <figure><img src="hdmi-nen-sang.svg" height="18" alt=""><figcaption>Rất nhỏ</figcaption></figure>
+    <figure><img src="hdmi-mot-mau.svg" height="34" alt=""><figcaption>Một màu, để in hoặc đóng dấu lên ảnh</figcaption></figure>
+  </div>
+
+</main>
+</body>
+</html>
