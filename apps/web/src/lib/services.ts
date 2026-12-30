@@ -1,4 +1,4 @@
-/** The three lines of business. Labels match the options in Strapi. */
+/** The three lines of business. Labels match the options in Strapi; visitors see UI[lang].services. */
 export const SERVICES = [
   { id: "chup-anh", label: "Chụp ảnh" },
   { id: "khoa-hoc-ai", label: "Khóa học AI" },

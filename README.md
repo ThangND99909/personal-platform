@@ -30,13 +30,34 @@ After pulling changes, run `node scripts/create-env.mjs` again. It adds new vari
 | `OPENAI_API_KEY` | Turns on the AI chat. Without it the chat window shows a contact form. |
 | `OPENAI_MODEL` | OpenAI model for the chat |
 | `CHAT_DAILY_LIMIT` | Questions answered per day for all visitors together |
+| `LEAD_EMAIL_TO`, `SMTP_USER`, `SMTP_PASSWORD` | Optional email for every new contact request, see below |
+| `SMTP_HOST`, `SMTP_PORT` | Mail server, Gmail by default |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional Telegram alert for every new contact request |
 
 The other variables are database settings and generated secrets. Run `docker compose up -d` after changing `.env`.
 
+## Email for new contact requests
+
+Every request from a form or the chat window is saved in Strapi first, then announced to the owner. To get an email through Gmail:
+
+1. Turn on [2-Step Verification](https://myaccount.google.com/signinoptions/twosv) for the Google account that sends the emails.
+2. Create an [app password](https://myaccount.google.com/apppasswords). The normal password does not work.
+3. In `.env`, set `LEAD_EMAIL_TO` to the address that receives the emails, `SMTP_USER` to the Gmail address and `SMTP_PASSWORD` to the app password without spaces.
+4. Run `docker compose up -d`, then `docker compose logs cms`. It says `New leads are announced by email.`, followed by an error if Gmail refuses the login. `EAUTH` means the address or the app password is wrong.
+
+For another mail provider, also change `SMTP_HOST` and `SMTP_PORT`.
+
+## Two languages
+
+Vietnamese pages are at `/chup-anh`, English ones at `/en/chup-anh`. The switch in the header opens the same page in the other language.
+
+- **Content** is in Strapi. Each form has the English fields at the end, labelled **Tiếng Anh: …**. An empty one shows the Vietnamese text instead, and clearing a Vietnamese text removes it in both languages. Prices, dates and photos are shared by both languages.
+- **Buttons, labels and fixed texts** are in [src/i18n](apps/web/src/i18n), one folder per language. TypeScript reports a text that is missing in English.
+- **Links** use `SiteLink` instead of `next/link`, so visitors stay in their language. ESLint checks this.
+
 ## AI chat
 
-Answers come from the introduction, packages, courses, services and settings in Strapi, plus the FAQs that have **Cho chatbot dùng để trả lời** switched on. How to sign up, book and ask for a quote, and the working steps on the service pages, come from the code: [how-it-works.ts](apps/web/src/lib/how-it-works.ts) feeds both the pages and the assistant. Phone numbers and email addresses are removed from questions before they are sent to OpenAI, and contact requests never go through the AI. The rules the assistant follows are in [prompt.ts](apps/web/src/lib/chat/prompt.ts).
+Answers come from the introduction, packages, courses, services and settings in Strapi, plus the FAQs that have **Cho chatbot dùng để trả lời** switched on. How to sign up, book and ask for a quote, and the working steps on the service pages, come from the code: [src/i18n](apps/web/src/i18n) feeds both the pages and the assistant. Phone numbers and email addresses are removed from questions before they are sent to OpenAI, and contact requests never go through the AI. The rules the assistant follows are in [prompt.ts](apps/web/src/lib/chat/prompt.ts).
 
 Two things limit spending: 20 questions per visitor in 10 minutes (60 per day), and `CHAT_DAILY_LIMIT`. The counters live in memory and restart with the container, so also set a monthly spend limit in the [OpenAI settings](https://platform.openai.com/settings/organization/limits).
 
@@ -55,7 +76,7 @@ docker compose exec web npm test
 docker compose exec cms npm test
 ```
 
-They cover what must not break unnoticed: the contact form, the chat limits, hiding phone numbers from the AI, keeping drafts and contact requests private, and keeping public sign-up closed. They use no API key and change no data. GitHub runs them on every pull request.
+They cover what must not break unnoticed: the contact form, phone numbers, the email alert, both languages, the chat limits, hiding phone numbers from the AI, keeping drafts and contact requests private, and keeping public sign-up closed. They use no API key and change no data. GitHub runs them on every pull request.
 
 ## Changing the logo and login text in the admin
 
@@ -113,4 +134,4 @@ compose*.yaml Shared, development and production services
 ## Conventions
 
 - README files, code comments and log messages are in English.
-- Text shown to visitors and editors is in Vietnamese.
+- Text shown to visitors is in Vietnamese and English. Text for editors and everything in `docs` is in Vietnamese.

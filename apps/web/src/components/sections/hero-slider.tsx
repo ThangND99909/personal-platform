@@ -4,6 +4,7 @@ import { Children, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { CarouselArrow, CarouselDots } from "@/components/ui/carousel-controls";
+import { useUi } from "@/i18n/client";
 
 const SLIDE_MS = 7000;
 /** When the next photo starts downloading, so it is ready before its turn. */
@@ -19,6 +20,7 @@ type Props = { label: string; children: React.ReactNode };
  * keyboard, and stop for good once the visitor picks a slide.
  */
 export function HeroSlider({ label, children }: Props) {
+  const { carousel: t } = useUi();
   const slides = Children.toArray(children);
   const count = slides.length;
   const list = useRef<HTMLUListElement>(null);
@@ -133,11 +135,12 @@ export function HeroSlider({ label, children }: Props) {
             onClick={() => choose(current + 1)}
             className={ARROW_POSITION}
           />
-          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]">
+          {/* On phones the chat button is on the right, so the dots line up with the text. */}
+          <div className="absolute bottom-4 left-2.5 z-10 flex drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)] sm:left-1/2 sm:-translate-x-1/2">
             <CarouselDots count={count} current={current} onSelect={choose} />
             <button
               type="button"
-              aria-label={isStopped ? "Cho ảnh tự chuyển" : "Dừng tự chuyển ảnh"}
+              aria-label={isStopped ? t.play : t.pause}
               onClick={togglePlaying}
               className="absolute left-full grid size-11 cursor-pointer place-items-center motion-reduce:hidden"
             >

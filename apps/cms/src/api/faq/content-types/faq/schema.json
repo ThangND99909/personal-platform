@@ -43,6 +43,14 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "questionEn": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "answerEn": {
+      "type": "text",
+      "maxLength": 1200
     }
   }
 }

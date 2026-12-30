@@ -1,5 +1,6 @@
-import Link from "next/link";
 import type { ComponentProps } from "react";
+
+import { SiteLink } from "./site-link";
 
 const VARIANTS = {
   solid: "border-accent bg-accent text-on-accent hover:brightness-105",
@@ -15,8 +16,8 @@ export function ButtonLink({
   variant = "solid",
   className = "",
   ...props
-}: ComponentProps<typeof Link> & Variant) {
-  return <Link className={classes(variant, className)} {...props} />;
+}: ComponentProps<typeof SiteLink> & Variant) {
+  return <SiteLink className={classes(variant, className)} {...props} />;
 }
 
 export function Button({

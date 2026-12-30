@@ -1,15 +1,14 @@
 import { useRef, useState } from "react";
 
-import { MAX_HISTORY, type ChatError, type ChatMessage } from "@/lib/chat/limits";
-
-/** "failed" covers a lost connection and an answer that broke off half way. */
-export type ChatFailure = ChatError | "failed";
+import { useLang } from "@/i18n/client";
+import { MAX_HISTORY, type ChatError, type ChatFailure, type ChatMessage } from "@/lib/chat/limits";
 
 const readError = async (response: Response): Promise<ChatFailure> =>
   ((await response.json().catch(() => null)) as { error?: ChatError } | null)?.error ?? "failed";
 
 /** Keeps the conversation and writes the answer into it while it arrives. */
 export function useChat() {
+  const lang = useLang();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isAnswering, setIsAnswering] = useState(false);
   const [failure, setFailure] = useState<ChatFailure | null>(null);
@@ -25,7 +24,7 @@ export function useChat() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(-MAX_HISTORY) }),
+        body: JSON.stringify({ lang, messages: history.slice(-MAX_HISTORY) }),
         signal,
       });
       if (!response.ok || !response.body) {

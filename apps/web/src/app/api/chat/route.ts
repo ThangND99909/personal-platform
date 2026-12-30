@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 
+import { toLang } from "@/i18n/config";
 import { askAssistant, isChatConfigured } from "@/lib/chat/ask";
 import {
   MAX_HISTORY,
@@ -63,7 +64,8 @@ export async function POST(request: Request) {
   const visitor = getClientIp(request.headers);
   if (!allowBurst(visitor) || !allowVisitorToday(visitor)) return fail("too-many", 429);
 
-  const messages = readMessages(await request.json().catch(() => null));
+  const body: unknown = await request.json().catch(() => null);
+  const messages = readMessages(body);
   if (!messages) return fail("invalid", 400);
 
   if (!allowSiteToday("all")) {
@@ -73,7 +75,8 @@ export async function POST(request: Request) {
 
   // Leaving the page stops the request, so no tokens are spent on an answer nobody reads.
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(ANSWER_TIMEOUT_MS)]);
-  const answer = askAssistant(messages, signal);
+  const lang = toLang((body as { lang?: unknown }).lang);
+  const answer = askAssistant(messages, lang, signal);
   const logFailure = (message: string, error: unknown) => {
     if (!request.signal.aborted) console.error(message, error);
   };
@@ -88,7 +91,7 @@ export async function POST(request: Request) {
   }
 
   const encoder = new TextEncoder();
-  const body = new ReadableStream<Uint8Array>({
+  const stream = new ReadableStream<Uint8Array>({
     start(controller) {
       if (!first.done) controller.enqueue(encoder.encode(first.value));
     },
@@ -107,7 +110,7 @@ export async function POST(request: Request) {
     },
   });
 
-  return new Response(body, {
+  return new Response(stream, {
     headers: {
       ...NO_STORE,
       "content-type": "text/plain; charset=utf-8",

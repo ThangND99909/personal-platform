@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Next.js would take every Vietnamese address for a language, because those pages are rewritten
+    // to /vi below, and then ask for the same page again and again.
+    optimisticRouting: false,
+  },
   images: {
     localPatterns: [{ pathname: "/uploads/**", search: "" }],
     // Strapi's largest format is 2400px wide, see apps/cms/config/plugins.ts.
@@ -11,6 +16,14 @@ const nextConfig: NextConfig = {
     maximumDiskCacheSize: 1_000_000_000,
   },
   poweredByHeader: false,
+  // Pages are built under /vi and /en. Vietnamese is shown at the address without a language.
+  redirects: async () => [
+    { source: "/vi", destination: "/", permanent: true },
+    { source: "/vi/:path*", destination: "/:path*", permanent: true },
+  ],
+  rewrites: async () => [
+    { source: "/:path((?!(?:en|api|uploads|_next)(?:/|$)).*)", destination: "/vi/:path" },
+  ],
   headers: async () => [
     {
       source: "/:path*",

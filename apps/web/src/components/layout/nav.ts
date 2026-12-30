@@ -1,10 +1,10 @@
-export const SERVICE_LINKS = [
-  { href: "/chup-anh", label: "Chụp ảnh" },
-  { href: "/khoa-hoc-ai", label: "Khóa học AI" },
-  { href: "/phan-mem", label: "Phần mềm" },
-];
+import type { Ui } from "@/i18n/vi/ui";
+import { SERVICES } from "@/lib/services";
 
-export const INFO_LINKS = [
-  { href: "/#gioi-thieu", label: "Giới thiệu" },
-  { href: "/lien-he", label: "Liên hệ" },
+export const getServiceLinks = (t: Ui) =>
+  SERVICES.map(({ id }) => ({ href: `/${id}`, label: t.services[id] }));
+
+export const getInfoLinks = ({ nav }: Ui) => [
+  { href: "/#gioi-thieu", label: nav.about },
+  { href: "/lien-he", label: nav.contact },
 ];

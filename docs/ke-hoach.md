@@ -29,6 +29,7 @@ Làm lần lượt từng giai đoạn. Mỗi giai đoạn kết thúc bằng m�
 - [x] Năm bảng màu, mặc định nền sáng, chọn trong Strapi
 - [x] Logo HDMI và biểu tượng tab trình duyệt
 - [x] Header, menu điện thoại, footer, nút
+- [x] Nút đổi tiếng Việt / tiếng Anh, cả nội dung trong Strapi lẫn chatbot
 - [x] GitHub Actions: tự kiểm tra lint và build mỗi lần đẩy mã
 
 Xong khi: mở được khung trang đúng màu, đúng font trên máy tính và điện thoại; đổi màu trong Strapi thì web đổi theo.
@@ -62,7 +63,9 @@ Xong khi: trang chủ giống wireframe, toàn bộ nội dung lấy từ Strapi
 - [x] Khóa học AI: nội dung, lịch khai giảng
 - [x] Phần mềm: dự án, cách làm việc
 - [x] Liên hệ: form đổi trường theo dịch vụ, lưu vào Strapi, chống thư rác
-- [ ] Báo khách mới qua Telegram: đã viết, chờ bạn tạo bot để bật và thử
+- [x] Kiểm tra số điện thoại ngay trên form và ở máy chủ
+- [ ] Báo khách mới qua email: đã viết và thử với máy chủ thư giả, chờ bạn điền mật khẩu ứng dụng Gmail để bật
+- [ ] Báo qua Telegram (không bắt buộc): đã viết, chờ bạn tạo bot
 
 Xong khi: gửi thử form trên điện thoại, yêu cầu hiện trong Strapi và bạn nhận được thông báo.
 
@@ -80,7 +83,8 @@ Xong khi: chatbot trả lời đúng bộ câu hỏi thử và không tự bịa
 ### 6. SEO, tốc độ và kiểm tra
 
 - [x] Tiêu đề, mô tả, ảnh chia sẻ, sitemap, dữ liệu có cấu trúc
-- [x] Kiểm tra tốc độ, bàn phím, độ tương phản, các cỡ màn hình
+- [x] Kiểm tra tốc độ, bàn phím, độ tương phản
+- [x] Quét từng pixel bề ngang từ 280 đến 2560 ở cả hai thứ tiếng: không tràn, không che nhau
 - [x] Trang chính sách bảo mật, trang 404
 
 Xong khi: trang chủ đạt từ 90 điểm Lighthouse trên điện thoại ở cả bốn mục.
@@ -112,7 +116,7 @@ Xong khi: website chạy trên tên miền của bạn và đã khôi phục th�
 **Để bật chatbot và thông báo**
 
 9. Khóa API của OpenAI: đã có, đang dùng gpt-6-luna.
-10. Bot Telegram để nhận thông báo khách mới, hoặc chọn kênh khác.
+10. Mật khẩu ứng dụng của Gmail để nhận email khi có khách mới, cách lấy ở [README](../README.md#email-for-new-contact-requests). Bot Telegram nếu muốn thêm.
 
 **Trước giai đoạn 7**
 

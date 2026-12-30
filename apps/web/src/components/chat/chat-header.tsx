@@ -1,3 +1,5 @@
+import { useUi } from "@/i18n/client";
+
 type Props = {
   brandName: string;
   isOffline: boolean;
@@ -18,24 +20,25 @@ const ICONS = {
 
 export function ChatHeader(props: Props) {
   const { brandName, isOffline, isLarge, onStartOver, onResize, onClose } = props;
+  const { chat: t } = useUi();
 
   return (
     <div className="flex items-center gap-3 bg-accent py-2.5 pr-2 pl-4 text-on-accent">
       <Robot />
       <div>
-        <h2 className="font-semibold">Trợ lý tư vấn {brandName}</h2>
-        <p className="text-sm">{isOffline ? "Để lại số, mình liên hệ lại" : "Trả lời bằng AI"}</p>
+        <h2 className="font-semibold">{t.title(brandName)}</h2>
+        <p className="text-sm">{isOffline ? t.offline : t.byAi}</p>
       </div>
       <div className="ml-auto flex">
         {onStartOver && (
-          <HeaderButton label="Cuộc trò chuyện mới" icon="startOver" onClick={onStartOver} />
+          <HeaderButton label={t.startOver} icon="startOver" onClick={onStartOver} />
         )}
         <HeaderButton
-          label={isLarge ? "Thu nhỏ khung chat" : "Phóng to khung chat"}
+          label={isLarge ? t.shrink : t.enlarge}
           icon={isLarge ? "shrink" : "enlarge"}
           onClick={onResize}
         />
-        <HeaderButton label="Đóng khung chat" icon="close" onClick={onClose} />
+        <HeaderButton label={t.close} icon="close" onClick={onClose} />
       </div>
     </div>
   );

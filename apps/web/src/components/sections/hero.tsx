@@ -1,26 +1,24 @@
 import { ButtonLink } from "@/components/ui/button";
 import { MediaImage } from "@/components/ui/media-image";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
 import type { Slide } from "@/lib/strapi/content";
 
 import { HeroSlider } from "./hero-slider";
 
-/** Shown until the first slide is added in Strapi. */
-const DEFAULT_SLIDE = {
-  id: 0,
-  image: null,
-  title: "Chụp ảnh cưới, kỷ yếu.\nDạy AI. Làm phần mềm.",
-  text: "Xem bộ ảnh, lịch khai giảng và các dự án, rồi chọn cách liên hệ tiện nhất.",
-  primaryLabel: "Đặt lịch chụp",
-  primaryUrl: "/lien-he",
-  secondaryLabel: "Xem bộ ảnh",
-  secondaryUrl: "/chup-anh",
-};
-
-export function Hero({ slides }: { slides: Slide[] }) {
-  const items = slides.length > 0 ? slides : [DEFAULT_SLIDE];
+export async function Hero({ slides }: { slides: Slide[] }) {
+  const { home: t } = PAGES[await getLang()];
+  const defaultSlide = {
+    ...t.defaultSlide,
+    id: 0,
+    image: null,
+    primaryUrl: "/lien-he",
+    secondaryUrl: "/chup-anh",
+  };
+  const items = slides.length > 0 ? slides : [defaultSlide];
 
   return (
-    <HeroSlider label="Ảnh nổi bật">
+    <HeroSlider label={t.heroLabel}>
       {items.map((slide, index) => {
         const Title = index === 0 ? "h1" : "h2";
         return (
@@ -33,8 +31,9 @@ export function Hero({ slides }: { slides: Slide[] }) {
                 className="absolute inset-0 size-full object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/10 via-40% to-black/75" />
-            <div className="absolute inset-x-0 bottom-22">
+            {/* Two shades: one for the menu, one that is as tall as the text it keeps readable. */}
+            <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent to-40%" />
+            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/55 via-65% to-transparent pt-20 pb-22">
               <div className="wrap">
                 {/* The slider waits while the mouse is over this block. */}
                 <div data-hero-text className="w-fit">

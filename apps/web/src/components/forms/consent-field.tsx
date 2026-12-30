@@ -1,8 +1,11 @@
-import Link from "next/link";
 import { useId } from "react";
+
+import { SiteLink } from "@/components/ui/site-link";
+import { useUi } from "@/i18n/client";
 
 /** Agreement to be contacted, plus a trap field that only bots fill in. */
 export function ConsentField({ error }: { error?: string }) {
+  const { form: t } = useUi();
   const errorId = useId();
 
   return (
@@ -16,10 +19,10 @@ export function ConsentField({ error }: { error?: string }) {
           className="mt-1 size-5 shrink-0 accent-accent"
         />
         <span>
-          Tôi đồng ý cho dùng thông tin này để liên hệ lại, theo{" "}
-          <Link href="/chinh-sach-bao-mat" className="underline">
-            chính sách bảo mật
-          </Link>
+          {t.consent}{" "}
+          <SiteLink href="/chinh-sach-bao-mat" className="underline">
+            {t.consentPolicy}
+          </SiteLink>
           .
         </span>
       </label>

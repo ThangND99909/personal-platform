@@ -7,3 +7,6 @@ export const MAX_HISTORY = 12;
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export type ChatError = "invalid" | "unavailable" | "too-many";
+
+/** "failed" covers a lost connection and an answer that broke off half way. */
+export type ChatFailure = ChatError | "failed";

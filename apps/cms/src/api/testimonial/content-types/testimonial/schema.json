@@ -48,6 +48,14 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "customerDetailEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "quoteEn": {
+      "type": "text",
+      "maxLength": 500
     }
   }
 }

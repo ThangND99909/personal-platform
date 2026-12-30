@@ -1,23 +1,27 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { LeadForm } from "@/components/forms/lead-form";
 import { LeadFormFromUrl } from "@/components/forms/lead-form-from-url";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
+import { UI } from "@/i18n/ui";
 import { getContactLinks } from "@/lib/contact-links";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getCourses, getSoftwareServices } from "@/lib/strapi/content";
 import { getSiteSetting } from "@/lib/strapi/site-setting";
 
-export const metadata: Metadata = {
-  title: "Liên hệ",
-  description: "Đặt lịch chụp ảnh, đăng ký khóa học AI hoặc nhận báo giá phần mềm.",
-  alternates: { canonical: "/lien-he" },
-};
+export async function generateMetadata() {
+  const lang = await getLang();
+  return pageMetadata(lang, "/lien-he", PAGES[lang].contact);
+}
 
 export default async function ContactPage() {
+  const lang = await getLang();
+  const { contact: t } = PAGES[lang];
   const [setting, courses, services] = await Promise.all([
-    getSiteSetting(),
-    getCourses(),
-    getSoftwareServices(),
+    getSiteSetting(lang),
+    getCourses(lang),
+    getSoftwareServices(lang),
   ]);
   const options = {
     courses: courses.map(({ name }) => name),
@@ -28,15 +32,14 @@ export default async function ContactPage() {
   return (
     <div className="wrap grid gap-[clamp(2rem,5vw,4rem)] pt-10 pb-20 md:grid-cols-[5fr_6fr]">
       <div className="space-y-4">
-        <h1 className="title-1">Đặt lịch, đăng ký học hoặc nhận báo giá</h1>
+        <h1 className="title-1">{t.title}</h1>
         <p>
-          Chọn dịch vụ rồi để lại số điện thoại. Mình sẽ liên hệ lại
-          {setting.replyHours ? ` trong khung giờ: ${setting.replyHours}.` : " sớm nhất có thể."}
+          {t.intro} {t.reply(setting.replyHours)}
         </p>
         <dl className="space-y-4">
-          {links.map(({ kind, href, label }) => (
+          {links.map(({ name, href, label }) => (
             <div key={href}>
-              <dt className="text-ink-soft">{kind}</dt>
+              <dt className="text-ink-soft">{name ?? UI[lang].phoneNumber}</dt>
               <dd>
                 <a href={href} className="inline-block py-1 underline">
                   {label}
@@ -46,7 +49,7 @@ export default async function ContactPage() {
           ))}
           {setting.area && (
             <div>
-              <dt className="text-ink-soft">Khu vực nhận chụp</dt>
+              <dt className="text-ink-soft">{t.area}</dt>
               <dd>{setting.area}</dd>
             </div>
           )}

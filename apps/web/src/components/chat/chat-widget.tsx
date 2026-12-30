@@ -3,7 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-import type { ChatContact } from "./chat-panel";
+import { useUi } from "@/i18n/client";
+import type { ContactLink } from "@/lib/contact-links";
+
 import { openChat, OPEN_CHAT_EVENT } from "./open-chat";
 
 /** Downloaded on the first click, so pages stay light for visitors who never chat. */
@@ -11,9 +13,10 @@ const ChatPanel = dynamic(() => import("./chat-panel").then((module) => module.C
   ssr: false,
 });
 
-type Props = { brandName: string; contacts: ChatContact[] };
+type Props = { brandName: string; contacts: ContactLink[] };
 
 export function ChatWidget({ brandName, contacts }: Props) {
+  const { chat: t } = useUi();
   const [isOpen, setIsOpen] = useState(false);
   /** Stays true after closing, so the conversation is still there next time. */
   const [wasOpened, setWasOpened] = useState(false);
@@ -53,7 +56,7 @@ export function ChatWidget({ brandName, contacts }: Props) {
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 5h16v11H11l-5 4v-4H4z" />
         </svg>
-        <span className="sr-only sm:not-sr-only">Hỏi nhanh</span>
+        <span className="sr-only sm:not-sr-only">{t.launcher}</span>
       </button>
       {wasOpened && (
         <ChatPanel brandName={brandName} contacts={contacts} isOpen={isOpen} onClose={() => setIsOpen(false)} />

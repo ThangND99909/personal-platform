@@ -34,6 +34,12 @@
     "facebookUrl": { "type": "string", "regex": "^https://.+" },
     "instagramUrl": { "type": "string", "regex": "^https://.+" },
     "seoTitle": { "type": "string", "required": true, "maxLength": 70 },
-    "seoDescription": { "type": "text", "required": true, "maxLength": 170 }
+    "seoDescription": { "type": "text", "required": true, "maxLength": 170 },
+    "taglineEn": { "type": "text", "maxLength": 200 },
+    "areaEn": { "type": "string", "maxLength": 120 },
+    "replyHoursEn": { "type": "string", "maxLength": 120 },
+    "photoNoticeEn": { "type": "text", "maxLength": 200 },
+    "seoTitleEn": { "type": "string", "maxLength": 70 },
+    "seoDescriptionEn": { "type": "text", "maxLength": 170 }
   }
 }

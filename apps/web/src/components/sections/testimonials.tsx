@@ -1,9 +1,13 @@
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
 import type { Testimonial } from "@/lib/strapi/content";
 
-export function Testimonials({ items }: { items: Testimonial[] }) {
+export async function Testimonials({ items }: { items: Testimonial[] }) {
+  const { home: t } = PAGES[await getLang()];
+
   return (
     <section className="wrap section-y">
-      <h2 className="title-2">Khách nói gì</h2>
+      <h2 className="title-2">{t.testimonials}</h2>
       <ul className="mt-10 grid gap-8 md:grid-cols-3">
         {items.map(({ documentId, quote, customerName, customerDetail }) => (
           <li key={documentId}>

@@ -30,12 +30,12 @@ function findRepeats(answers) {
 }
 
 /** Not knowing one detail is honest; opening with it means the assistant missed what the website shows. */
-const opensWithNotKnowing = (answer) => /chưa có thông tin|không có thông tin|chưa rõ/i.test(toSentences(answer)[0]);
+const opensWithNotKnowing = (answer) => /chưa có thông tin|không có thông tin|chưa rõ|do not have (that )?information|don.t have (that )?information/i.test(toSentences(answer)[0]);
 
 /** An off-topic answer must end with something the website offers, not only with "I cannot help". */
 function leadsBack(answer) {
   const lastSentence = toSentences(answer).at(-1);
-  return /chụp|ảnh cưới|kỷ yếu|khóa|học (dùng )?ai|phần mềm|chatbot|dịch vụ|\/(chup-anh|khoa-hoc-ai|phan-mem|lien-he)/i.test(lastSentence);
+  return /chụp|ảnh cưới|kỷ yếu|khóa|học (dùng )?ai|phần mềm|chatbot|dịch vụ|photo|course|software|website|\/(chup-anh|khoa-hoc-ai|phan-mem|lien-he)/i.test(lastSentence);
 }
 
 async function getKnownPrices() {
@@ -52,12 +52,12 @@ async function getKnownPrices() {
   ].map(Number));
 }
 
-async function ask(messages, visitor) {
+async function ask(messages, lang, visitor) {
   const response = await fetch(`${site}/api/chat`, {
     method: "POST",
     // One pretend visitor per question, so the per-visitor limit does not stop the run.
     headers: { "content-type": "application/json", "x-forwarded-for": visitor },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({ lang, messages }),
   });
   if (!response.ok) throw new Error(`The chat answered ${response.status}: ${await response.text()}`);
   return response.text();
@@ -70,7 +70,7 @@ async function run(question, index, knownPrices) {
   try {
     for (const content of question.ask) {
       messages.push({ role: "user", content });
-      messages.push({ role: "assistant", content: await ask(messages, `eval-${index}`) });
+      messages.push({ role: "assistant", content: await ask(messages, question.lang, `eval-${index}`) });
     }
   } catch (error) {
     problems.push(error.message);

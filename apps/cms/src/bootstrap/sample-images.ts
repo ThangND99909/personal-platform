@@ -3,8 +3,11 @@ import path from 'node:path';
 
 import type { Core } from '@strapi/strapi';
 
-/** Shown on the website until the owner clears it in the site settings. */
-export const SAMPLE_PHOTO_NOTICE = 'Hình trên website hiện là tranh minh họa, sẽ được thay bằng ảnh HDMI chụp.';
+/** Shown on the website until the owner clears the Vietnamese one in the site settings. */
+export const SAMPLE_PHOTO_NOTICE = {
+  photoNotice: 'Hình trên website hiện là tranh minh họa, sẽ được thay bằng ảnh HDMI chụp.',
+  photoNoticeEn: 'The pictures on this website are illustrations. Photos taken by HDMI will replace them.',
+};
 
 /** File name in `sample-images/` and its description for screen readers. Drawn for this project. */
 export const SAMPLE_IMAGES = {

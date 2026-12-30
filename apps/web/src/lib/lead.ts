@@ -1,35 +1,21 @@
 import type { ServiceId } from "./services";
 
-type Field = {
-  name: string;
-  label: string;
-  type: "date" | "text" | "select";
-  placeholder?: string;
-};
+export type DetailName = "date" | "place" | "course" | "format" | "kind" | "deadline";
+type Field = { name: DetailName; type: "date" | "text" | "select" };
 
 /** The two extra questions for each service. Answers are stored as "label: answer". */
 export const DETAIL_FIELDS: Record<ServiceId, Field[]> = {
   "chup-anh": [
-    { name: "date", label: "Ngày chụp dự kiến", type: "date" },
-    {
-      name: "place",
-      label: "Địa điểm",
-      type: "text",
-      placeholder: "Studio, ngoại cảnh, trường học",
-    },
+    { name: "date", type: "date" },
+    { name: "place", type: "text" },
   ],
   "khoa-hoc-ai": [
-    { name: "course", label: "Khóa quan tâm", type: "select" },
-    { name: "format", label: "Hình thức học", type: "select" },
+    { name: "course", type: "select" },
+    { name: "format", type: "select" },
   ],
   "phan-mem": [
-    { name: "kind", label: "Bạn cần làm gì", type: "select" },
-    {
-      name: "deadline",
-      label: "Thời gian mong muốn",
-      type: "text",
-      placeholder: "Ví dụ: trong 2 tháng",
-    },
+    { name: "kind", type: "select" },
+    { name: "deadline", type: "text" },
   ],
 };
 

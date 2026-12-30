@@ -148,6 +148,16 @@ describe("POST /api/chat", () => {
     expect(openai).toHaveBeenCalledTimes(2);
   });
 
+  it("tells the assistant when the visitor is on the English site", async () => {
+    await (await post({ lang: "en", messages: [{ role: "user", content: "Hi" }] })).text();
+    const english = JSON.stringify(await sentToOpenAI());
+    expect(english).toContain("Leave your number");
+
+    openai.mockClear();
+    await (await post({ lang: "xx", messages: [{ role: "user", content: "Hi" }] })).text();
+    expect(JSON.stringify(await sentToOpenAI())).not.toContain("Leave your number");
+  });
+
   it("asks OpenAI not to keep the conversation", async () => {
     await (await ask("Chào")).text();
     expect((await sentToOpenAI()).store).toBe(false);

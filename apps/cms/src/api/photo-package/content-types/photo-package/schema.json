@@ -41,6 +41,14 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "nameEn": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "benefitsEn": {
+      "type": "text",
+      "maxLength": 1000
     }
   }
 }

@@ -39,6 +39,22 @@
       "type": "string",
       "maxLength": 200,
       "regex": "^(/|https://).*"
+    },
+    "titleEn": {
+      "type": "text",
+      "maxLength": 80
+    },
+    "textEn": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "primaryLabelEn": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "secondaryLabelEn": {
+      "type": "string",
+      "maxLength": 30
     }
   }
 }

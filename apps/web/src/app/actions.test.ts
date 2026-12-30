@@ -56,6 +56,16 @@ describe("submitLead", () => {
     expect(JSON.parse(String(strapi.mock.calls[0][1]?.body)).data.channel).toBe("Khung chat");
   });
 
+  it("answers in English but keeps the labels for the owner in Vietnamese", async () => {
+    expect((await send({ ...VALID, lang: "en", phone: "12" })).errors?.phone).toContain("not valid");
+
+    await send({ ...VALID, lang: "en", phone: "+44 7911 123456" });
+    expect(JSON.parse(String(strapi.mock.calls[0][1]?.body)).data).toMatchObject({
+      phone: "+447911123456",
+      details: "Ngày chụp dự kiến: 2027-03-20\nKhách dùng bản tiếng Anh của website",
+    });
+  });
+
   it.each([
     ["service", { service: "khac" }],
     ["name", { name: "   " }],

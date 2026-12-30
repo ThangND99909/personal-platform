@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
 import { MediaImage } from "@/components/ui/media-image";
+import { useUi } from "@/i18n/client";
 import type { Media } from "@/lib/strapi/content";
 
 const ROW_HEIGHT = 300;
@@ -14,7 +15,8 @@ export function Gallery({ photos, title }: { photos: Media[]; title: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [openAt, setOpenAt] = useState<number | null>(null);
 
-  const altFor = (index: number) => `${title}, ảnh ${index + 1}`;
+  const { gallery: t } = useUi();
+  const altFor = (index: number) => t.photo(title, index + 1);
 
   return (
     <>
@@ -26,7 +28,7 @@ export function Gallery({ photos, title }: { photos: Media[]; title: string }) {
             <li key={photo.url} style={{ flex: `${ratio} 1 ${ratio * ROW_HEIGHT}px` }}>
               <button
                 type="button"
-                aria-label={`Xem lớn ${altFor(index)}`}
+                aria-label={t.enlarge(altFor(index))}
                 onClick={() => {
                   // Open first: the carousel needs a visible parent to scroll to the right photo.
                   dialog.current?.showModal();
@@ -50,7 +52,7 @@ export function Gallery({ photos, title }: { photos: Media[]; title: string }) {
 
       <dialog
         ref={dialog}
-        aria-label={`Ảnh của ${title}`}
+        aria-label={t.viewer(title)}
         onClose={() => setOpenAt(null)}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-black/90 text-white backdrop:bg-black/60"
       >
@@ -74,7 +76,7 @@ export function Gallery({ photos, title }: { photos: Media[]; title: string }) {
           </Carousel>
         )}
         <form method="dialog" className="absolute top-2 right-3 z-20">
-          <Button variant="outline">Đóng</Button>
+          <Button variant="outline">{t.close}</Button>
         </form>
       </dialog>
     </>

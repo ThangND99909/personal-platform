@@ -1,38 +1,25 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { SiteLink } from "@/components/ui/site-link";
+import { useUi } from "@/i18n/client";
+import { withoutLang } from "@/i18n/config";
 import { MAX_QUESTION_LENGTH } from "@/lib/chat/limits";
+import type { ContactLink } from "@/lib/contact-links";
 
 import { AnswerText } from "./answer-text";
 import { ChatHeader } from "./chat-header";
 import { ChatLeadForm } from "./chat-lead-form";
-import { useChat, type ChatFailure } from "./use-chat";
+import { useChat } from "./use-chat";
 
-export type ChatContact = { kind: string; href: string };
-
-type Props = { brandName: string; contacts: ChatContact[]; isOpen: boolean; onClose: () => void };
-
-/** Short enough to share one line above the text field; the full question is what gets sent. */
-const STARTERS = [
-  { label: "Giá chụp ảnh", question: "Chụp ảnh có những gói nào, giá bao nhiêu?" },
-  { label: "Khóa học AI", question: "Mình chưa biết gì về AI, nên học khóa nào?" },
-  { label: "Làm web", question: "Làm website cần chuẩn bị những gì?" },
-];
-
-const FAILURES: Record<ChatFailure, string> = {
-  invalid: "Câu hỏi này chưa gửi được. Bạn thử viết ngắn hơn nhé.",
-  failed: "Kết nối bị ngắt nên chưa có đủ câu trả lời.",
-  "too-many":
-    "Bạn đã hỏi khá nhiều trong thời gian ngắn. Để lại số để được trả lời trực tiếp, hoặc quay lại sau ít phút.",
-  unavailable: "Trợ lý AI đang tạm nghỉ. Để lại số, mình sẽ trả lời bạn trực tiếp.",
-};
+type Props = { brandName: string; contacts: ContactLink[]; isOpen: boolean; onClose: () => void };
 
 /** Opens small and grows with the first question, so there is no empty space to stare at. */
 const SIZES = {
-  start: "h-[min(380px,100dvh-1rem)] sm:w-96",
-  normal: "h-[min(640px,100dvh-1rem)] sm:w-96",
+  // The narrowest phones need more lines for the same words.
+  start: "h-[min(380px,100dvh-1rem)] max-[359px]:h-[min(460px,100dvh-1rem)] sm:h-[min(380px,100dvh-3rem)] sm:w-96",
+  normal: "h-[min(640px,100dvh-1rem)] sm:h-[min(640px,100dvh-3rem)] sm:w-96",
   large: "h-[calc(100dvh-1rem)] sm:h-[min(860px,100dvh-3rem)] sm:w-[min(720px,100vw-3rem)]",
 };
 
@@ -45,6 +32,7 @@ const CONTACT_LINK =
   "inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-sm font-medium no-underline hover:underline";
 
 export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
+  const { chat: t, privacyPolicy } = useUi();
   const { messages, isAnswering, failure, ask, retry, reset } = useChat();
   const [draft, setDraft] = useState("");
   const [hasAssistant, setHasAssistant] = useState(true);
@@ -100,7 +88,7 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
     <section
       ref={panel}
       role="dialog"
-      aria-label="Trợ lý tư vấn"
+      aria-label={t.title(brandName)}
       tabIndex={-1}
       hidden={!isOpen}
       onKeyDown={(event) => {
@@ -110,7 +98,7 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
       onClick={(event) => {
         const href = (event.target as Element).closest("a[href^='/']")?.getAttribute("href");
         if (!href) return;
-        if (LEADS_TO_FORM.test(href) || window.matchMedia("(max-width: 639px)").matches) onClose();
+        if (LEADS_TO_FORM.test(withoutLang(href)) || window.matchMedia("(max-width: 639px)").matches) onClose();
       }}
       className={`tone-paper fixed inset-x-2 bottom-2 z-50 flex flex-col overflow-hidden rounded-2xl text-[0.95rem] leading-normal shadow-2xl transition-[width,height] duration-300 hidden:hidden motion-reduce:transition-none sm:left-auto sm:right-6 sm:bottom-6 ${size}`}
     >
@@ -125,9 +113,7 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
 
       <div ref={log} className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-4">
         <p className={`${BUBBLE} bg-ink/8`}>
-          {isOffline
-            ? "Chào bạn. Hiện chưa có trợ lý trả lời ngay, bạn để lại số nhé."
-            : "Chào bạn. Bạn đang cần chụp ảnh, học AI hay làm phần mềm?"}
+          {isOffline ? t.offlineGreeting : t.greeting}
         </p>
         {messages.map(({ role, content }, index) => (
           <p
@@ -136,20 +122,20 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
               role === "user" ? `${BUBBLE} self-end bg-ink text-bg` : `${BUBBLE} self-start bg-ink/8`
             }
           >
-            <span className="sr-only">{role === "user" ? "Bạn: " : "Trợ lý: "}</span>
+            <span className="sr-only">{role === "user" ? t.you : t.assistant} </span>
             {role === "user" ? content : <AnswerText text={content} />}
           </p>
         ))}
         {isAnswering && lastMessage?.role === "user" && (
-          <p className={`${BUBBLE} self-start bg-ink/8 motion-safe:animate-pulse`}>Đang trả lời…</p>
+          <p className={`${BUBBLE} self-start bg-ink/8 motion-safe:animate-pulse`}>{t.answering}</p>
         )}
 
         {failure && (
           <div role="alert" className="grid justify-items-start gap-2">
-            <p>{FAILURES[failure]}</p>
+            <p>{t.failures[failure]}</p>
             {failure === "failed" && (
               <button type="button" onClick={retry} className={CHIP}>
-                Hỏi lại
+                {t.askAgain}
               </button>
             )}
           </div>
@@ -168,8 +154,8 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
 
       <div className="grid gap-2 border-t border-ink/10 p-3">
         {isStarting && (
-          <div role="group" aria-label="Câu hỏi gợi ý" className="flex flex-wrap gap-1.5">
-            {STARTERS.map(({ label, question }) => (
+          <div role="group" aria-label={t.startersLabel} className="flex flex-wrap gap-1.5">
+            {t.starters.map(({ label, question }) => (
               <button key={label} type="button" onClick={() => submit(question)} className={CHIP}>
                 {label}
               </button>
@@ -189,8 +175,8 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               maxLength={MAX_QUESTION_LENGTH}
-              aria-label="Câu hỏi của bạn"
-              placeholder="Nhập câu hỏi"
+              aria-label={t.question}
+              placeholder={t.placeholder}
               autoComplete="off"
               enterKeyHint="send"
               // 16px or larger keeps iPhones from zooming in.
@@ -198,7 +184,7 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
             />
             <button
               type="submit"
-              aria-label="Gửi"
+              aria-label={t.send}
               disabled={isAnswering || !draft.trim()}
               className="absolute top-1.5 right-1.5 grid size-9 cursor-pointer place-items-center rounded-full bg-ink text-bg disabled:cursor-default disabled:opacity-40"
             >
@@ -213,23 +199,23 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
             {!showForm && (
               <button type="button" onClick={() => setWantsContact(true)} className={CONTACT_LINK}>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5.5 2H3a1 1 0 0 0-1 1c0 6 5 11 11 11a1 1 0 0 0 1-1v-2.5l-3-1.5-1.5 1.5c-1.5-.7-3-2.2-3.800-3.800L7 5z" />
+                  <path d="M5.5 2H3a1 1 0 0 0-1 1c0 6 5 11 11 11a1 1 0 0 0 1-1v-2.5l-3-1.5-1.5 1.5c-1.5-.7-3-2.2-3.8-3.8L7 5z" />
                 </svg>
-                Để lại số điện thoại
+                {t.leaveNumber}
               </button>
             )}
-            {contacts.map(({ kind, href }) => (
+            {contacts.map(({ kind, name, href }) => (
               <a key={kind} href={href} className={CONTACT_LINK}>
-                {kind === "Điện thoại" ? "Gọi" : kind}
+                {name ?? t.call}
               </a>
             ))}
           </div>
         )}
         <p className="px-1 text-xs text-ink-soft">
-          {!isOffline && `AI có thể trả lời sai. Giá và lịch do ${brandName} xác nhận. `}
-          <Link href="/chinh-sach-bao-mat" className="underline">
-            Chính sách bảo mật
-          </Link>
+          {!isOffline && `${t.disclaimer(brandName)} `}
+          <SiteLink href="/chinh-sach-bao-mat" className="underline">
+            {privacyPolicy}
+          </SiteLink>
         </p>
       </div>
     </section>

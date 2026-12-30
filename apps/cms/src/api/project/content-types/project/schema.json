@@ -58,6 +58,26 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "nameEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "problemEn": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "solutionEn": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "resultEn": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "durationEn": {
+      "type": "string",
+      "maxLength": 40
     }
   }
 }

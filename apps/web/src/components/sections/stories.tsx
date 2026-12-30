@@ -1,12 +1,16 @@
 import { MediaImage } from "@/components/ui/media-image";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
 import type { Story } from "@/lib/strapi/content";
 
 type Props = { greeting?: string | null; stories: Story[] };
 
-export function Stories({ greeting, stories }: Props) {
+export async function Stories({ greeting, stories }: Props) {
+  const { home: t } = PAGES[await getLang()];
+
   return (
     <section id="gioi-thieu" className="wrap section-y">
-      <h2 className="title-2 mb-10 text-center">{greeting || "Xin chào!"}</h2>
+      <h2 className="title-2 mb-10 text-center">{greeting || t.greeting}</h2>
       <div className="space-y-[clamp(3rem,6vw,5rem)]">
         {stories.map(({ id, heading, body, image }) => (
           <article

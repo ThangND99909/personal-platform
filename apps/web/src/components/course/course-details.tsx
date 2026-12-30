@@ -1,7 +1,11 @@
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
 import { formatPrice, toLines } from "@/lib/format";
 import type { Course } from "@/lib/strapi/content";
 
-export function CourseDetails({ course }: { course: Course }) {
+export async function CourseDetails({ course }: { course: Course }) {
+  const lang = await getLang();
+  const { courses: t, priceOnRequest } = PAGES[lang];
   const { slug, name, audience, summary, outcome, sessions, fee } = course;
   const lessons = toLines(sessions);
 
@@ -13,12 +17,12 @@ export function CourseDetails({ course }: { course: Course }) {
         {outcome && <p>{outcome}</p>}
         <dl className="flex flex-wrap gap-x-12 gap-y-4">
           <div>
-            <dt className="text-sm text-ink-soft">Dành cho</dt>
+            <dt className="text-sm text-ink-soft">{t.audience}</dt>
             <dd>{audience}</dd>
           </div>
           <div>
-            <dt className="text-sm text-ink-soft">Học phí</dt>
-            <dd>{fee == null ? "Liên hệ" : formatPrice(fee)}</dd>
+            <dt className="text-sm text-ink-soft">{t.fee}</dt>
+            <dd>{fee == null ? priceOnRequest : formatPrice(fee, lang)}</dd>
           </div>
         </dl>
       </div>
@@ -26,7 +30,7 @@ export function CourseDetails({ course }: { course: Course }) {
         <ol>
           {lessons.map((lesson, index) => (
             <li key={lesson} className="border-b border-line py-2.5 last:border-0">
-              <span className="text-ink-soft">Buổi {index + 1}:</span> {lesson}
+              <span className="text-ink-soft">{t.lesson(index + 1)}</span> {lesson}
             </li>
           ))}
         </ol>

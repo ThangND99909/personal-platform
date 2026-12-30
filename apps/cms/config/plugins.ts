@@ -24,6 +24,21 @@ const deniedTypes = [
 ];
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
+  email: {
+    config: {
+      provider: 'nodemailer',
+      providerOptions: {
+        host: env('SMTP_HOST', 'smtp.gmail.com'),
+        port: env.int('SMTP_PORT', 465),
+        // Port 465 is encrypted from the start; the others switch to encryption first.
+        secure: env.int('SMTP_PORT', 465) === 465,
+        requireTLS: true,
+        auth: { user: env('SMTP_USER'), pass: env('SMTP_PASSWORD') },
+        connectionTimeout: 10_000,
+      },
+      settings: { defaultFrom: env('SMTP_USER'), defaultReplyTo: env('SMTP_USER') },
+    },
+  },
   'users-permissions': {
     config: {
       jwtManagement: 'refresh',

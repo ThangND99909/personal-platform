@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { useUi } from "@/i18n/client";
+
 function subscribe(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
   return () => window.removeEventListener("scroll", onChange);
@@ -9,6 +11,7 @@ function subscribe(onChange: () => void) {
 
 /** Appears once the visitor is more than one screen down the page. */
 export function BackToTop() {
+  const { backToTop } = useUi();
   const isShown = useSyncExternalStore(
     subscribe,
     () => window.scrollY > window.innerHeight,
@@ -18,13 +21,13 @@ export function BackToTop() {
   const goToTop = () => {
     window.scrollTo({ top: 0 });
     // This button is about to disappear, so keyboard users continue from the logo.
-    document.querySelector<HTMLElement>('header a[href="/"]')?.focus({ preventScroll: true });
+    document.querySelector<HTMLElement>("header [data-home]")?.focus({ preventScroll: true });
   };
 
   return (
     <button
       type="button"
-      aria-label="Quay lại đầu trang"
+      aria-label={backToTop}
       onClick={goToTop}
       // Sits right above the chat button and lines up with it.
       className={`fixed right-5 bottom-21 z-30 grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-bg text-ink shadow-lg hover:brightness-105 motion-safe:transition-[opacity,visibility] motion-safe:duration-300 sm:right-6 sm:bottom-25 ${isShown ? "" : "invisible opacity-0"}`}

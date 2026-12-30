@@ -22,6 +22,14 @@
         "images"
       ],
       "required": true
+    },
+    "headingEn": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "bodyEn": {
+      "type": "text",
+      "maxLength": 1200
     }
   }
 }

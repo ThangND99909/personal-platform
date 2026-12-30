@@ -1,12 +1,19 @@
 import { ButtonLink } from "@/components/ui/button";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
 import { formatDate } from "@/lib/format";
 import type { Course } from "@/lib/strapi/content";
 
-export function CourseRows({ intro, courses }: { intro?: string | null; courses: Course[] }) {
+type Props = { intro?: string | null; courses: Course[] };
+
+export async function CourseRows({ intro, courses }: Props) {
+  const lang = await getLang();
+  const { home, courses: t } = PAGES[lang];
+
   return (
     <section id="khoa-hoc-ai" className="tone-alt section-y">
       <div className="wrap">
-        <h2 className="title-2">Khóa học AI</h2>
+        <h2 className="title-2">{home.coursesTitle}</h2>
         {intro && <p className="mt-4 max-w-[62ch]">{intro}</p>}
         <ul className="mt-10 border-t border-line">
           {courses.map(({ documentId, slug, name, summary, audience, intakes }) => (
@@ -19,15 +26,16 @@ export function CourseRows({ intro, courses }: { intro?: string | null; courses:
                 <p className="text-ink-soft">{summary}</p>
               </div>
               <dl>
-                <dt className="text-sm text-ink-soft">Dành cho</dt>
+                <dt className="text-sm text-ink-soft">{t.audience}</dt>
                 <dd>{audience}</dd>
               </dl>
               <dl>
-                <dt className="text-sm text-ink-soft">Khai giảng</dt>
-                <dd>{intakes[0] ? formatDate(intakes[0].startDate) : "Sắp có lịch"}</dd>
+                <dt className="text-sm text-ink-soft">{t.starts}</dt>
+                <dd>{intakes[0] ? formatDate(intakes[0].startDate, lang) : t.noDateYet}</dd>
               </dl>
               <ButtonLink href={`/khoa-hoc-ai#${slug}`} className="justify-self-start">
-                Xem khóa<span className="sr-only"> {name}</span>
+                {home.seeCourse}
+                <span className="sr-only"> {name}</span>
               </ButtonLink>
             </li>
           ))}

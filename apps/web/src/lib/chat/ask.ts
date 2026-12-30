@@ -2,15 +2,13 @@ import "server-only";
 
 import OpenAI from "openai";
 
-import { formatDate, todayInVietnam } from "@/lib/format";
+import type { Lang } from "@/i18n/config";
+import { UI } from "@/i18n/ui";
 
 import { getKnowledge } from "./knowledge";
 import type { ChatMessage } from "./limits";
 import { maskContactDetails } from "./mask";
-import { buildSystemPrompt } from "./prompt";
-
-const REFUSED =
-  'Câu này mình chưa trả lời được. Bạn bấm "Để lại số điện thoại" ở cuối khung chat để được trả lời trực tiếp nhé.';
+import { buildSystemPrompt, buildVisitNote } from "./prompt";
 
 /** False until an API key is set; the chat window then offers the contact form instead. */
 export const isChatConfigured = () => Boolean(process.env.OPENAI_API_KEY);
@@ -18,10 +16,11 @@ export const isChatConfigured = () => Boolean(process.env.OPENAI_API_KEY);
 /** Streams the answer piece by piece. Throws when the AI service fails. */
 export async function* askAssistant(
   messages: ChatMessage[],
+  lang: Lang,
   signal: AbortSignal,
 ): AsyncGenerator<string> {
   const client = new OpenAI({ maxRetries: 1, timeout: 30_000 });
-  const { brandName, text } = await getKnowledge();
+  const { brandName, text } = await getKnowledge(lang);
 
   const stream = await client.responses.create(
     {
@@ -34,10 +33,10 @@ export async function* askAssistant(
       // Answers are short; the room is for the model's own reasoning, which counts too.
       max_output_tokens: 4096,
       input: [
-        // First and the same for every visitor, so requests close together read it from the cache at a fraction of the price.
+        // First and the same for every visitor in one language, so requests close together read it
+        // from the cache at a fraction of the price.
         { role: "developer", content: buildSystemPrompt(brandName, text) },
-        // After the cached part, so a new day does not invalidate it.
-        { role: "developer", content: `Hôm nay là ngày ${formatDate(todayInVietnam())}.` },
+        { role: "developer", content: buildVisitNote(lang) },
         ...messages.map(({ role, content }) => ({
           role,
           // Answers may quote the owner's own number, which has to stay readable.
@@ -74,7 +73,11 @@ export async function* askAssistant(
     `Chat: ${model}, ${stopped ?? status}, tokens in ${usage?.input_tokens ?? 0}, of which cached ${usage?.input_tokens_details.cached_tokens ?? 0}, out ${usage?.output_tokens ?? 0}`,
   );
 
-  if (refused || stopped === "content_filter") yield hasText ? `\n\n${REFUSED}` : REFUSED;
-  else if (!hasText) throw new Error(`The model returned no text (${stopped ?? status}).`);
-  else if (stopped) yield "…";
+  if (refused || stopped === "content_filter") {
+    yield `${hasText ? "\n\n" : ""}${UI[lang].chat.refused}`;
+  } else if (!hasText) {
+    throw new Error(`The model returned no text (${stopped ?? status}).`);
+  } else if (stopped) {
+    yield "…";
+  }
 }

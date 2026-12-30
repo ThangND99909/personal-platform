@@ -55,6 +55,18 @@
     "featured": {
       "type": "boolean",
       "default": false
+    },
+    "nameEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "locationEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "storyEn": {
+      "type": "text",
+      "maxLength": 1200
     }
   }
 }

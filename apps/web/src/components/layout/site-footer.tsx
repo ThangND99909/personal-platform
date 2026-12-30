@@ -1,11 +1,15 @@
-import Link from "next/link";
-
+import { SiteLink } from "@/components/ui/site-link";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
+import { UI } from "@/i18n/ui";
 import { getContactLinks } from "@/lib/contact-links";
 import type { SiteSetting } from "@/lib/strapi/site-setting";
 
-import { SERVICE_LINKS } from "./nav";
+import { getServiceLinks } from "./nav";
 
-export function SiteFooter({ setting }: { setting: SiteSetting }) {
+export async function SiteFooter({ setting }: { setting: SiteSetting }) {
+  const lang = await getLang();
+  const { footer: t } = PAGES[lang];
   const contacts = getContactLinks(setting);
 
   return (
@@ -18,20 +22,20 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
           {setting.replyHours && <p>{setting.replyHours}</p>}
           {setting.photoNotice && <p className="text-sm">{setting.photoNotice}</p>}
         </div>
-        <FooterList title="Dịch vụ" links={SERVICE_LINKS} />
+        <FooterList title={t.services} links={getServiceLinks(UI[lang])} />
         <FooterList
-          title="Liên hệ"
+          title={t.contact}
           links={
             contacts.length > 0
               ? contacts
-              : [{ href: "/lien-he", label: "Gửi yêu cầu" }]
+              : [{ href: "/lien-he", label: t.sendRequest }]
           }
         />
       </div>
       <div className="wrap mt-8 border-t border-white/20 pt-4">
-        <Link href="/chinh-sach-bao-mat" className="inline-block py-1.5 hover:underline">
-          Chính sách bảo mật
-        </Link>
+        <SiteLink href="/chinh-sach-bao-mat" className="inline-block py-1.5 hover:underline">
+          {UI[lang].privacyPolicy}
+        </SiteLink>
       </div>
     </footer>
   );
@@ -46,9 +50,9 @@ function FooterList({ title, links }: ListProps) {
       <ul>
         {links.map(({ href, label }) => (
           <li key={href}>
-            <Link href={href} className="inline-block py-1.5 hover:underline">
+            <SiteLink href={href} className="inline-block py-1.5 hover:underline">
               {label}
-            </Link>
+            </SiteLink>
           </li>
         ))}
       </ul>

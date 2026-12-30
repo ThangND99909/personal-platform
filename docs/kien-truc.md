@@ -50,13 +50,14 @@ personal-platform/
 │   │       │   ├── forms/        Form liên hệ
 │   │       │   ├── chat/         Khung chat
 │   │       │   └── seo/          Dữ liệu có cấu trúc
+│   │       ├── i18n/             Chữ tiếng Việt và tiếng Anh, chọn ngôn ngữ
 │   │       └── lib/
 │   │           ├── strapi/       Gọi API, kiểu dữ liệu, bộ nhớ đệm
 │   │           ├── chat/         Lời nhắc, dữ liệu cho AI, ẩn số điện thoại
 │   │           └── rate-limit.ts Giới hạn số lần gửi
 │   └── cms/                      Strapi
 │       ├── config/
-│       ├── tests/                Kiểm tra quyền xem bản nháp, khách liên hệ và khóa đăng ký
+│       ├── tests/                Kiểm tra quyền xem bản nháp, khách liên hệ, email báo khách và khóa đăng ký
 │       └── src/
 │           ├── api/              Loại nội dung
 │           ├── components/       Khối dùng lại
@@ -80,9 +81,15 @@ personal-platform/
 | Liên hệ | `/lien-he` |
 | Chính sách bảo mật | `/chinh-sach-bao-mat` |
 
+Bản tiếng Anh thêm `/en` ở đầu: `/en`, `/en/chup-anh`, `/en/lien-he`… Nút VI | EN trên đầu trang mở đúng trang đang xem ở ngôn ngữ kia, giữ nguyên bộ lọc và dịch vụ đã chọn. Website không tự chuyển theo ngôn ngữ của trình duyệt, vì khách Việt dùng máy cài tiếng Anh khá nhiều. Google được báo hai bản là một cặp.
+
+Trong mã, các trang nằm ở `app/[lang]`. Địa chỉ không có `/en` được Next.js chuyển ngầm vào `/vi`.
+
 ## Nội dung trong Strapi
 
 Tên API bằng tiếng Anh, nhãn hiển thị trong trang quản trị bằng tiếng Việt.
+
+Mỗi ô chữ có thêm một ô "Tiếng Anh: …" ở cuối form (tên trường có đuôi `En`). Để trống thì bản tiếng Anh hiện chữ tiếng Việt. Giá, ngày và ảnh dùng chung nên hai bản không bao giờ lệch nhau. Khi sửa chữ tiếng Việt, nhớ sửa cả ô tiếng Anh.
 
 **Trang đơn**
 
@@ -111,6 +118,11 @@ Tên API bằng tiếng Anh, nhãn hiển thị trong trang quản trị bằng 
 - `lead` không ai đọc được từ bên ngoài. Chỉ máy chủ Next.js, kèm mã `LEAD_SECRET`, được tạo mới, và chỉ người đăng nhập trang quản trị được xem.
 - Người lạ không tự đăng ký tài khoản được. CMS tắt chức năng này mỗi lần khởi động. Người quản lý nội dung được mời trong trang quản trị.
 
+**Khi có khách gửi form**
+
+1. Số điện thoại được kiểm tra ngay trên form, rồi kiểm tra lại ở máy chủ: di động Việt Nam 10 số, số bàn 11 số, hoặc số nước ngoài có dấu `+`. Số lưu lại đã bỏ khoảng trắng, `+84` đổi thành `0`.
+2. Yêu cầu được lưu vào Khách liên hệ trước, sau đó mới báo cho bạn qua email và Telegram (kênh nào đã điền trong `.env`). Gửi báo bị lỗi thì yêu cầu vẫn còn trong Strapi.
+
 Ảnh nào bị cắt mất phần chính (ví dụ mặt người trong khung cửa ở trang chủ) thì mở ảnh đó trong Thư viện ảnh của Strapi và đặt điểm lấy nét (focal point). Website luôn giữ điểm đó trong khung.
 
 Trang chủ dùng các khối cố định thay vì kéo thả tự do, để nội dung luôn khớp thiết kế. Nếu sau này cần tạo nhiều landing page quảng cáo thì thêm Dynamic Zone.
@@ -118,7 +130,7 @@ Trang chủ dùng các khối cố định thay vì kéo thả tự do, để n�
 ## Chatbot
 
 1. Widget gửi tin nhắn tới `/api/chat` trên Next.js.
-2. Máy chủ kiểm tra giới hạn số tin, ẩn số điện thoại và email khách lỡ gõ, rồi ghép lời nhắc hệ thống với gói chụp, khóa học, dịch vụ và câu hỏi thường gặp lấy từ Strapi, cùng cách đăng ký và quy trình làm việc. Quy trình nằm trong `src/lib/how-it-works.ts`, trang web và chatbot cùng đọc từ đó nên luôn khớp nhau.
+2. Máy chủ kiểm tra giới hạn số tin, ẩn số điện thoại và email khách lỡ gõ, rồi ghép lời nhắc hệ thống với gói chụp, khóa học, dịch vụ và câu hỏi thường gặp lấy từ Strapi, cùng cách đăng ký và quy trình làm việc. Quy trình nằm trong `src/i18n`, trang web và chatbot cùng đọc từ đó nên luôn khớp nhau. Khách xem bản tiếng Anh thì chatbot nhận dữ liệu và trả lời bằng tiếng Anh.
 3. Máy chủ gọi OpenAI API bằng SDK chính thức và truyền chữ về dần. Phần lời nhắc giống nhau cho mọi khách nên được lưu đệm để giảm chi phí.
 4. Khách để lại số qua form trong khung chat. Form này gửi thẳng vào `lead`, không đi qua AI, nên số điện thoại nhập ở đó không gửi tới nhà cung cấp mô hình.
 5. Khi chưa có khóa API, AI lỗi hoặc hết hạn mức, khung chat hiện form để lại số, Zalo và nút gọi.

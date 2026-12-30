@@ -1,15 +1,16 @@
-import Link from "next/link";
-
 import { MediaImage } from "@/components/ui/media-image";
+import { SiteLink } from "@/components/ui/site-link";
+import { useLang } from "@/i18n/client";
 import { formatMonth } from "@/lib/format";
 import type { Album } from "@/lib/strapi/content";
 
 export function AlbumCard({ album }: { album: Album }) {
+  const lang = useLang();
   const { slug, name, cover, location, shotAt } = album;
-  const caption = [location, shotAt && formatMonth(shotAt)].filter(Boolean).join(", ");
+  const caption = [location, shotAt && formatMonth(shotAt, lang)].filter(Boolean).join(", ");
 
   return (
-    <Link href={`/chup-anh/${slug}`} className="group block no-underline">
+    <SiteLink href={`/chup-anh/${slug}`} className="group block no-underline">
       <MediaImage
         media={cover}
         alt={name}
@@ -18,6 +19,6 @@ export function AlbumCard({ album }: { album: Album }) {
       />
       <span className="mt-3 block font-semibold">{name}</span>
       {caption && <span className="block text-sm text-ink-soft">{caption}</span>}
-    </Link>
+    </SiteLink>
   );
 }

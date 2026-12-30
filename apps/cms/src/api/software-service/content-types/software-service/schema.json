@@ -24,6 +24,14 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "nameEn": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "summaryEn": {
+      "type": "text",
+      "maxLength": 200
     }
   }
 }

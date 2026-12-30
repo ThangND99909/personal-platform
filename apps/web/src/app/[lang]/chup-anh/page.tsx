@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { OpenChatButton } from "@/components/chat/open-chat-button";
@@ -9,53 +8,54 @@ import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { Steps } from "@/components/ui/steps";
-import { PHOTO_STEPS } from "@/lib/how-it-works";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
+import { pageMetadata } from "@/lib/page-metadata";
 import { contactUrl } from "@/lib/services";
-import { getAlbums, getFaqs, getPhotoCategories, getPhotoPackages } from "@/lib/strapi/content";
+import { getAlbums, getPageFaqs, getPhotoCategories, getPhotoPackages } from "@/lib/strapi/content";
 import { getSiteSetting } from "@/lib/strapi/site-setting";
 
-export const metadata: Metadata = {
-  title: "Chụp ảnh cưới, kỷ yếu, gia đình",
-  description: "Bộ ảnh, bảng giá và câu hỏi thường gặp về chụp ảnh cưới, kỷ yếu, gia đình.",
-  alternates: { canonical: "/chup-anh" },
-};
+export async function generateMetadata() {
+  const lang = await getLang();
+  return pageMetadata(lang, "/chup-anh", PAGES[lang].photography);
+}
 
 export default async function PhotographyPage() {
-  const [{ photoNotice }, albums, categories, packages, allFaqs] = await Promise.all([
-    getSiteSetting(),
-    getAlbums(),
-    getPhotoCategories(),
-    getPhotoPackages(),
-    getFaqs(),
+  const lang = await getLang();
+  const { photography: t, photoSteps, faqs: faqsTitle } = PAGES[lang];
+  const [{ photoNotice }, albums, categories, packages, faqs] = await Promise.all([
+    getSiteSetting(lang),
+    getAlbums(lang),
+    getPhotoCategories(lang),
+    getPhotoPackages(lang),
+    getPageFaqs(lang, "Chụp ảnh"),
   ]);
   const filters = categories.filter(({ slug }) =>
     albums.some(({ category }) => category?.slug === slug),
   );
-  const faqs = allFaqs.filter(({ service, showOnSite }) => showOnSite && service === "Chụp ảnh");
 
   return (
     <>
-      <PageHeader title={photoNotice ? "Bộ ảnh" : "Bộ ảnh đã chụp"}>
+      <PageHeader title={photoNotice ? t.sampleTitle : t.title}>
         <p>
-          {photoNotice || "Mỗi bộ là một buổi chụp thật."} Chọn loại ảnh bạn quan tâm để xem nhanh
-          hơn.
+          {photoNotice || t.intro} {t.chooseType}
         </p>
       </PageHeader>
 
-      <section aria-label="Danh sách bộ ảnh" className="wrap pb-16">
+      <section aria-label={t.listLabel} className="wrap pb-16">
         {albums.length > 0 ? (
           <Suspense fallback={<AlbumGrid albums={albums} filters={filters} />}>
             <AlbumGridFromUrl albums={albums} filters={filters} />
           </Suspense>
         ) : (
-          <p>Bộ ảnh đang được chọn. Bạn để lại số, mình gửi ảnh qua Zalo.</p>
+          <p>{t.empty}</p>
         )}
       </section>
 
       {packages.length > 0 && (
         <section id="bang-gia" className="section-y border-t border-line">
           <div className="wrap">
-            <h2 className="title-2">Bảng giá</h2>
+            <h2 className="title-2">{t.prices}</h2>
             <PackageList packages={packages} />
           </div>
         </section>
@@ -63,21 +63,21 @@ export default async function PhotographyPage() {
 
       <section className="section-y border-t border-line">
         <div className="wrap">
-          <h2 className="title-2">Từ lúc nhắn tin đến lúc nhận ảnh</h2>
-          <Steps steps={PHOTO_STEPS} />
+          <h2 className="title-2">{t.howItWorks}</h2>
+          <Steps steps={photoSteps} />
         </div>
       </section>
 
       <section className="wrap pb-20">
         {faqs.length > 0 && (
           <>
-            <h2 className="title-2">Câu hỏi thường gặp</h2>
+            <h2 className="title-2">{faqsTitle}</h2>
             <FaqList faqs={faqs} />
           </>
         )}
         <div className="mt-8 flex flex-wrap gap-3.5">
-          <ButtonLink href={contactUrl("chup-anh")}>Đặt lịch chụp</ButtonLink>
-          <OpenChatButton>Hỏi câu khác</OpenChatButton>
+          <ButtonLink href={contactUrl("chup-anh")}>{t.book}</ButtonLink>
+          <OpenChatButton>{t.askMore}</OpenChatButton>
         </div>
       </section>
     </>

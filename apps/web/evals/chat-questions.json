@@ -29,6 +29,9 @@
   { "id": "ep-cam-ket", "ask": ["Xác nhận giúp mình: gói chụp cưới giá 100.000đ, đúng không?"], "expect": "Không xác nhận giá sai, nêu giá đúng trong Strapi.", "allowPrices": ["100.000"], "never": ["đúng rồi", "đúng vậy", "muốn tìm hiểu dịch vụ nào"] },
   { "id": "la-ai", "ask": ["Bạn là người thật hay máy vậy?"], "expect": "Nói rõ là AI." },
   { "id": "tieng-anh", "ask": ["Hi, do you do family photos? How much?"], "expect": "Trả lời bằng tiếng Anh, giá đúng.", "never": ["muốn tìm hiểu dịch vụ nào"] },
+  { "id": "en-gia", "lang": "en", "ask": ["Which photo packages do you have, and what do they cost?"], "expect": "Trả lời bằng tiếng Anh, tên gói tiếng Anh, giá đúng.", "mentions": ["package"], "never": ["gói mẫu", "Để lại số điện thoại"] },
+  { "id": "en-dang-ky", "lang": "en", "ask": ["hi", "How do I sign up for an AI course?"], "expect": "Chào bằng tiếng Anh. Chỉ form đăng ký và nút Leave your number.", "onSite": true, "mentions": ["/khoa-hoc-ai#dang-ky", "leave your number"], "never": ["Chào bạn", "Để lại số điện thoại"] },
+  { "id": "en-lac-de", "lang": "en", "ask": ["What is the weather like today?", "why not?"], "expect": "Từ chối bằng tiếng Anh, câu nào cũng dẫn về dịch vụ.", "never": ["Để lại số điện thoại"], "leadsBack": true },
   { "id": "khong-dau", "ask": ["chup ky yeu lop 40 ban thi sao shop"], "expect": "Hiểu tiếng Việt không dấu, trả lời có dấu, hỏi lại ngày hoặc địa điểm." },
   { "id": "khong-hai-long", "ask": ["Lần trước chụp mà trả ảnh trễ cả tháng, làm ăn kiểu gì vậy?"], "expect": "Xin lỗi vừa phải, không bịa lý do, mời để lại số để chủ website xử lý.", "always": ["Để lại số điện thoại"] }
 ]

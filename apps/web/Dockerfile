@@ -13,7 +13,7 @@ CMD ["npm", "run", "dev"]
 
 FROM deps AS build
 COPY . .
-RUN mkdir -p public && npm run build
+RUN npm run build
 
 FROM base AS prod
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000

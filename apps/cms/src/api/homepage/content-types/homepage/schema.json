@@ -42,6 +42,18 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "greetingEn": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "photoTaglineEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "courseIntroEn": {
+      "type": "text",
+      "maxLength": 300
     }
   }
 }

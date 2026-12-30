@@ -51,6 +51,26 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "nameEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "audienceEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "summaryEn": {
+      "type": "text",
+      "maxLength": 300
+    },
+    "outcomeEn": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "sessionsEn": {
+      "type": "text",
+      "maxLength": 2000
     }
   }
 }

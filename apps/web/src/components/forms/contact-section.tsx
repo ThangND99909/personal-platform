@@ -1,3 +1,4 @@
+import { getLang } from "@/i18n/server";
 import type { ServiceId } from "@/lib/services";
 import { getCourses, getSoftwareServices } from "@/lib/strapi/content";
 
@@ -12,7 +13,8 @@ type Props = {
 };
 
 export async function ContactSection({ id, title, service, children }: Props) {
-  const [courses, services] = await Promise.all([getCourses(), getSoftwareServices()]);
+  const lang = await getLang();
+  const [courses, services] = await Promise.all([getCourses(lang), getSoftwareServices(lang)]);
 
   return (
     <section

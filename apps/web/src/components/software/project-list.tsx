@@ -1,9 +1,13 @@
 import { MediaImage } from "@/components/ui/media-image";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
 import type { Project } from "@/lib/strapi/content";
 
 import { BrowserFrame } from "./browser-frame";
 
-export function ProjectList({ projects: [first, ...others] }: { projects: Project[] }) {
+export async function ProjectList({ projects: [first, ...others] }: { projects: Project[] }) {
+  const { software: t } = PAGES[await getLang()];
+
   return (
     <>
       <article className="mt-8 grid items-center gap-[clamp(2rem,5vw,4rem)] md:grid-cols-2">
@@ -22,8 +26,8 @@ export function ProjectList({ projects: [first, ...others] }: { projects: Projec
           ))}
           <dl className="flex flex-wrap gap-x-12 gap-y-4">
             {[
-              ["Loại", first.service?.name],
-              ["Thời gian làm", first.duration],
+              [t.projectType, first.service?.name],
+              [t.projectDuration, first.duration],
             ]
               .filter(([, value]) => value)
               .map(([label, value]) => (
@@ -33,7 +37,7 @@ export function ProjectList({ projects: [first, ...others] }: { projects: Projec
                 </div>
               ))}
           </dl>
-          {first.url && <ProjectLink url={first.url} name={first.name} />}
+          {first.url && <ProjectLink url={first.url}>{t.openProject(first.name)}</ProjectLink>}
         </div>
       </article>
       {others.length > 0 && (
@@ -49,7 +53,9 @@ export function ProjectList({ projects: [first, ...others] }: { projects: Projec
               <h3 className="title-3 mt-3">{project.name}</h3>
               {project.service && <p className="text-sm text-ink-soft">{project.service.name}</p>}
               <p className="mt-2">{project.result || project.solution || project.problem}</p>
-              {project.url && <ProjectLink url={project.url} name={project.name} />}
+              {project.url && (
+                <ProjectLink url={project.url}>{t.openProject(project.name)}</ProjectLink>
+              )}
             </li>
           ))}
         </ul>
@@ -58,10 +64,10 @@ export function ProjectList({ projects: [first, ...others] }: { projects: Projec
   );
 }
 
-function ProjectLink({ url, name }: { url: string; name: string }) {
+function ProjectLink({ url, children }: { url: string; children: string }) {
   return (
     <a href={url} rel="noopener" target="_blank" className="inline-block py-1 underline">
-      Mở {name}
+      {children}
     </a>
   );
 }

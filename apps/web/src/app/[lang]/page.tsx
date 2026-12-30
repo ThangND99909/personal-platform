@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { OpenChatButton } from "@/components/chat/open-chat-button";
 import { ContactSection } from "@/components/forms/contact-section";
 import { CourseRows } from "@/components/sections/course-rows";
@@ -9,6 +7,9 @@ import { PhotoStrip } from "@/components/sections/photo-strip";
 import { Software } from "@/components/sections/software";
 import { Stories } from "@/components/sections/stories";
 import { Testimonials } from "@/components/sections/testimonials";
+import { PAGES } from "@/i18n/pages";
+import { getLang } from "@/i18n/server";
+import { pageMetadata } from "@/lib/page-metadata";
 import {
   getCourses,
   getHomepage,
@@ -19,19 +20,21 @@ import {
   getTestimonials,
 } from "@/lib/strapi/content";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const generateMetadata = async () => pageMetadata(await getLang(), "/");
 
 /** Every section hides itself while its content is empty in Strapi. */
 export default async function HomePage() {
+  const lang = await getLang();
+  const { home: t } = PAGES[lang];
   const [home, categories, packages, courses, services, projects, testimonials] =
     await Promise.all([
-      getHomepage(),
-      getPhotoCategories(),
-      getPhotoPackages(),
-      getCourses(),
-      getSoftwareServices(),
-      getProjects(),
-      getTestimonials(),
+      getHomepage(lang),
+      getPhotoCategories(lang),
+      getPhotoPackages(lang),
+      getCourses(lang),
+      getSoftwareServices(lang),
+      getProjects(lang),
+      getTestimonials(lang),
     ]);
   const stories = home?.stories ?? [];
   const strip = home?.photoStrip ?? [];
@@ -51,12 +54,9 @@ export default async function HomePage() {
       {services.length > 0 && <Software services={services} project={projects[0]} />}
       {testimonials.length > 0 && <Testimonials items={testimonials} />}
       {strip.length > 0 && <PhotoStrip photos={strip} />}
-      <ContactSection id="lien-he" title="Kể mình nghe bạn cần gì">
-        <p>
-          Để lại thông tin, mình sẽ gọi hoặc nhắn Zalo lại. Nếu muốn hỏi trước,
-          bạn hỏi ngay trong khung chat.
-        </p>
-        <OpenChatButton>Hỏi trong khung chat</OpenChatButton>
+      <ContactSection id="lien-he" title={t.contactTitle}>
+        <p>{t.contactText}</p>
+        <OpenChatButton>{t.liveChat}</OpenChatButton>
       </ContactSection>
     </>
   );

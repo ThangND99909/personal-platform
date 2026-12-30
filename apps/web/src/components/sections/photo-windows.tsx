@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 
 import { ButtonLink } from "@/components/ui/button";
 import { MediaImage } from "@/components/ui/media-image";
+import { SiteLink } from "@/components/ui/site-link";
+import { useUi } from "@/i18n/client";
 import { contactUrl } from "@/lib/services";
 import type { PhotoCategory } from "@/lib/strapi/content";
 
@@ -50,12 +51,12 @@ export function PhotoWindows({ categories }: { categories: PhotoCategory[] }) {
             onOpen={() => open(category.slug)}
             onClose={() => open(null)}
           />
-          <Link
+          <SiteLink
             href={albumsUrl(category)}
             className="mt-3 block no-underline underline-offset-4 hover:underline"
           >
             <span className="font-semibold">{category.name}</span>
-          </Link>
+          </SiteLink>
           {category.summary && (
             <span className="block text-sm text-ink-soft">{category.summary}</span>
           )}
@@ -74,6 +75,7 @@ type WindowProps = {
 
 function PhotoWindow({ category, isOpen, onOpen, onClose }: WindowProps) {
   const { name, summary, intro, cover } = category;
+  const { windows: t } = useUi();
   const roomId = useId();
   /** The place in the grid; it stays put while the window grows out of it. */
   const place = useRef<HTMLDivElement>(null);
@@ -134,7 +136,7 @@ function PhotoWindow({ category, isOpen, onOpen, onClose }: WindowProps) {
           type="button"
           aria-expanded={isOpen}
           aria-controls={roomId}
-          aria-label={`Giới thiệu ${name}`}
+          aria-label={t.open(name)}
           className={styles.shutters}
           onClick={isOpen ? close : open}
         >
@@ -153,7 +155,7 @@ function PhotoWindow({ category, isOpen, onOpen, onClose }: WindowProps) {
           </div>
           <button
             type="button"
-            aria-label="Đóng cửa sổ"
+            aria-label={t.close}
             className={`${styles.rise} absolute top-4 left-1/2 -ml-5.5 grid size-11 cursor-pointer place-items-center rounded-full bg-bg/80 hover:bg-bg`}
             onClick={close}
           >
@@ -176,9 +178,9 @@ function PhotoWindow({ category, isOpen, onOpen, onClose }: WindowProps) {
             className={`${styles.rise} mt-auto flex flex-wrap justify-center gap-2.5 px-5 pt-3 pb-6`}
             style={order(2)}
           >
-            <ButtonLink href={albumsUrl(category)}>Xem bộ ảnh</ButtonLink>
+            <ButtonLink href={albumsUrl(category)}>{t.albums}</ButtonLink>
             <ButtonLink href={contactUrl("chup-anh", name)} variant="outline">
-              Đặt lịch
+              {t.book}
             </ButtonLink>
           </div>
         </div>

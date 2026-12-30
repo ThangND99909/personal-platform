@@ -1,4 +1,7 @@
-/** Vietnamese field labels for the admin, keyed by content type or component. */
+/**
+ * Vietnamese field labels for the admin, keyed by content type or component. The label of an English
+ * field (nameEn) follows from the Vietnamese one (name).
+ */
 const TYPES: Record<string, Record<string, string>> = {
   'site-setting': {
     theme: 'Bảng màu website',
@@ -126,7 +129,10 @@ const COMPONENTS: Record<string, Record<string, string>> = {
 };
 
 const withPrefix = (prefix: string, fields: Record<string, string>) =>
-  Object.entries(fields).map(([field, label]) => [`${prefix}.${field}`, label]);
+  Object.entries(fields).flatMap(([field, label]) => [
+    [`${prefix}.${field}`, label],
+    [`${prefix}.${field}En`, `Tiếng Anh: ${label}`],
+  ]);
 
 export const labels: Record<string, string> = Object.fromEntries([
   ...Object.entries(TYPES).flatMap(([name, fields]) =>

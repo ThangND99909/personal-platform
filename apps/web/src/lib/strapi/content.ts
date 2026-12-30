@@ -2,10 +2,13 @@ import "server-only";
 
 import { cacheLife } from "next/cache";
 
+import type { Lang } from "@/i18n/config";
+import type { Ui } from "@/i18n/vi/ui";
 import { todayInVietnam } from "@/lib/format";
 import type { Service } from "@/lib/services";
 
 import { CONTENT_LIFE, getContent } from "./client";
+import { inLanguage } from "./in-language";
 
 type ImageFile = { url: string; width: number; height: number };
 
@@ -74,7 +77,7 @@ type Intake = {
   id: number;
   startDate: string;
   schedule: string;
-  format: string;
+  format: keyof Ui["courseFormats"];
 };
 
 export type Course = {
@@ -136,31 +139,33 @@ function query(params: Record<string, string>, ...media: string[]) {
 
 const byOrder = { sort: "order:asc,createdAt:asc" };
 
-async function getList<T>(path: string) {
-  return (await getContent<T[]>(path)) ?? [];
+async function getList<T>(lang: Lang, path: string) {
+  return inLanguage((await getContent<T[]>(path)) ?? [], lang);
 }
 
-export const getHomepage = () => {
+export const getHomepage = async (lang: Lang) => {
   const search = new URLSearchParams();
   search.set("populate[heroSlides][populate][image][fields]", MEDIA_FIELDS);
   search.set("populate[stories][populate][image][fields]", MEDIA_FIELDS);
   search.set("populate[photoStrip][fields]", MEDIA_FIELDS);
-  return getContent<Homepage>(`homepage?${search}`);
+  return inLanguage(await getContent<Homepage>(`homepage?${search}`), lang);
 };
 
-export const getPhotoCategories = () =>
-  getList<PhotoCategory>(`photo-categories?${query(byOrder, "populate[cover]")}`);
+export const getPhotoCategories = (lang: Lang) =>
+  getList<PhotoCategory>(lang, `photo-categories?${query(byOrder, "populate[cover]")}`);
 
-export const getAlbums = () =>
+export const getAlbums = (lang: Lang) =>
   getList<Album>(
+    lang,
     `albums?${query(
-      { sort: "featured:desc,shotAt:desc", "populate[category][fields]": "name,slug" },
+      { sort: "featured:desc,shotAt:desc", "populate[category][fields]": "name,nameEn,slug" },
       "populate[cover]",
     )}`,
   );
 
-export async function getAlbumPhotos(documentId: string) {
+export async function getAlbumPhotos(documentId: string, lang: Lang) {
   const [album] = await getList<{ photos: Media[] | null }>(
+    lang,
     `albums?${query(
       { "filters[documentId]": documentId, fields: "name" },
       "populate[photos]",
@@ -169,18 +174,20 @@ export async function getAlbumPhotos(documentId: string) {
   return album?.photos ?? [];
 }
 
-export const getPhotoPackages = () =>
+export const getPhotoPackages = (lang: Lang) =>
   getList<PhotoPackage>(
-    `photo-packages?${query({ ...byOrder, "populate[category][fields]": "name" })}`,
+    lang,
+    `photo-packages?${query({ ...byOrder, "populate[category][fields]": "name,nameEn" })}`,
   );
 
-export async function getCourses() {
+export async function getCourses(lang: Lang) {
   "use cache";
   // The hourly refresh also drops an intake soon after its start date.
   cacheLife(CONTENT_LIFE);
 
   const today = todayInVietnam();
   const courses = await getList<Course>(
+    lang,
     `courses?${query({ ...byOrder, "populate[intakes]": "true" })}`,
   );
   return courses.map((course) => ({
@@ -191,21 +198,26 @@ export async function getCourses() {
   }));
 }
 
-export const getSoftwareServices = () =>
-  getList<SoftwareService>(`software-services?${query(byOrder)}`);
+export const getSoftwareServices = (lang: Lang) =>
+  getList<SoftwareService>(lang, `software-services?${query(byOrder)}`);
 
-export const getProjects = () =>
+export const getProjects = (lang: Lang) =>
   getList<Project>(
+    lang,
     `projects?${query(
       {
         sort: "featured:desc,order:asc,createdAt:asc",
-        "populate[service][fields]": "name",
+        "populate[service][fields]": "name,nameEn",
       },
       "populate[cover]",
     )}`,
   );
 
-export const getTestimonials = () =>
-  getList<Testimonial>(`testimonials?${query(byOrder)}`);
+export const getTestimonials = (lang: Lang) =>
+  getList<Testimonial>(lang, `testimonials?${query(byOrder)}`);
 
-export const getFaqs = () => getList<Faq>(`faqs?${query(byOrder)}`);
+export const getFaqs = (lang: Lang) => getList<Faq>(lang, `faqs?${query(byOrder)}`);
+
+/** The questions shown on the page of one service. */
+export const getPageFaqs = async (lang: Lang, service: Service) =>
+  (await getFaqs(lang)).filter((faq) => faq.showOnSite && faq.service === service);

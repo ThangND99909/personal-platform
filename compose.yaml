@@ -35,6 +35,11 @@ services:
       WEB_URL: http://web:3000
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
       LEAD_SECRET: ${LEAD_SECRET:?Run node scripts/create-env.mjs}
+      LEAD_EMAIL_TO: ${LEAD_EMAIL_TO:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     depends_on:

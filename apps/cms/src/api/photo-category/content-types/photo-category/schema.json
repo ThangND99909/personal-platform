@@ -43,6 +43,18 @@
     "order": {
       "type": "integer",
       "default": 0
+    },
+    "nameEn": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "summaryEn": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "introEn": {
+      "type": "text",
+      "maxLength": 220
     }
   }
 }
