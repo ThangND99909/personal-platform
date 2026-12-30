@@ -27,8 +27,8 @@ After pulling changes, run `node scripts/create-env.mjs` again. It adds new vari
 | Variable | Purpose |
 |---|---|
 | `SITE_URL` | Public address, used for share links, the sitemap and search engines |
-| `ANTHROPIC_API_KEY` | Turns on the AI chat. Without it the chat window shows a contact form. |
-| `ANTHROPIC_MODEL` | Claude model for the chat |
+| `OPENAI_API_KEY` | Turns on the AI chat. Without it the chat window shows a contact form. |
+| `OPENAI_MODEL` | OpenAI model for the chat |
 | `CHAT_DAILY_LIMIT` | Questions answered per day for all visitors together |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional Telegram alert for every new contact request |
 
@@ -36,9 +36,9 @@ The other variables are database settings and generated secrets. Run `docker com
 
 ## AI chat
 
-Answers come from the packages, courses, services and settings in Strapi, plus the FAQs that have **Cho chatbot dùng để trả lời** switched on. Phone numbers and email addresses are removed from questions before they are sent to Anthropic, and contact requests never go through the AI. The rules the assistant follows are in [prompt.ts](apps/web/src/lib/chat/prompt.ts).
+Answers come from the introduction, packages, courses, services and settings in Strapi, plus the FAQs that have **Cho chatbot dùng để trả lời** switched on. How to sign up, book and ask for a quote, and the working steps on the service pages, come from the code: [how-it-works.ts](apps/web/src/lib/how-it-works.ts) feeds both the pages and the assistant. Phone numbers and email addresses are removed from questions before they are sent to OpenAI, and contact requests never go through the AI. The rules the assistant follows are in [prompt.ts](apps/web/src/lib/chat/prompt.ts).
 
-Two things limit spending: 20 questions per visitor in 10 minutes (60 per day), and `CHAT_DAILY_LIMIT`. The counters live in memory and restart with the container, so also set a monthly spend limit in the [Claude Console](https://platform.claude.com/).
+Two things limit spending: 20 questions per visitor in 10 minutes (60 per day), and `CHAT_DAILY_LIMIT`. The counters live in memory and restart with the container, so also set a monthly spend limit in the [OpenAI settings](https://platform.openai.com/settings/organization/limits).
 
 To test the answers, start the website with an API key and run:
 
@@ -46,7 +46,7 @@ To test the answers, start the website with an API key and run:
 node apps/web/evals/chat.mjs http://localhost:3000 http://localhost:1337 chat-report.md
 ```
 
-It asks the questions in [chat-questions.json](apps/web/evals/chat-questions.json), fails on any price that is not in Strapi, and writes a report to read. Every run costs money because it calls the real model. To compare models, change `ANTHROPIC_MODEL`, run `docker compose up -d web`, and repeat with another report name.
+It asks the questions in [chat-questions.json](apps/web/evals/chat-questions.json), fails on any price that is not in Strapi and on "I do not know" when the website has the answer, and writes a report to read. Every run costs money because it calls the real model. To compare models, change `OPENAI_MODEL`, run `docker compose up -d web`, and repeat with another report name.
 
 ## Tests
 

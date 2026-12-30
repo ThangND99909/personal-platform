@@ -30,6 +30,7 @@
     "email": { "type": "email" },
     "area": { "type": "string", "maxLength": 120 },
     "replyHours": { "type": "string", "maxLength": 120 },
+    "photoNotice": { "type": "text", "maxLength": 200 },
     "facebookUrl": { "type": "string", "regex": "^https://.+" },
     "instagramUrl": { "type": "string", "regex": "^https://.+" },
     "seoTitle": { "type": "string", "required": true, "maxLength": 70 },

@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { Steps } from "@/components/ui/steps";
+import { SOFTWARE_PROMISE, SOFTWARE_STEPS } from "@/lib/how-it-works";
 import { getFaqs, getProjects } from "@/lib/strapi/content";
 
 export const metadata: Metadata = {
@@ -14,13 +15,6 @@ export const metadata: Metadata = {
   description: "Website, phần mềm quản lý và chatbot cho cửa hàng, công ty nhỏ. Xem dự án đã làm và nhận báo giá.",
   alternates: { canonical: "/phan-mem" },
 };
-
-const STEPS = [
-  { title: "Nghe việc", text: "Xem bạn đang làm thủ công ở đâu." },
-  { title: "Vẽ thử", text: "Có bản xem trước để sửa trước khi viết mã." },
-  { title: "Làm từng phần", text: "Mỗi giai đoạn có bản chạy được để dùng thử." },
-  { title: "Bàn giao", text: "Hướng dẫn dùng, bảo hành, mã nguồn." },
-];
 
 export default async function SoftwarePage() {
   const [projects, allFaqs] = await Promise.all([getProjects(), getFaqs()]);
@@ -30,8 +24,7 @@ export default async function SoftwarePage() {
     <>
       <PageHeader title="Phần mềm theo cách bạn làm việc">
         <p>
-          Website, phần mềm quản lý và chatbot cho cửa hàng, công ty nhỏ. Bạn tự sửa
-          được nội dung sau khi bàn giao.
+          Website, phần mềm quản lý và chatbot cho cửa hàng, công ty nhỏ. {SOFTWARE_PROMISE}
         </p>
         <div className="flex flex-wrap gap-3.5 pt-2">
           <ButtonLink href="#bao-gia">Nhận báo giá</ButtonLink>
@@ -50,7 +43,7 @@ export default async function SoftwarePage() {
 
       <section className="wrap section-y">
         <h2 className="title-2">Cách làm việc</h2>
-        <Steps steps={STEPS} />
+        <Steps steps={SOFTWARE_STEPS} />
       </section>
 
       {faqs.length > 0 && (

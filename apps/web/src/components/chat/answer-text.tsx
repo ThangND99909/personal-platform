@@ -5,11 +5,20 @@ import { SERVICES } from "@/lib/services";
 const PAGE_NAMES: Record<string, string> = {
   ...Object.fromEntries(SERVICES.map(({ id, label }) => [id, label])),
   "lien-he": "Liên hệ",
+  "chinh-sach-bao-mat": "Chính sách bảo mật",
 };
 
-/** A path on this website, with the word "trang" when the sentence already has it. */
+/** Parts of a page worth naming in a link, by the id of their heading. */
+const SECTION_NAMES: Record<string, string> = {
+  "dang-ky": "Đăng ký học",
+  "bao-gia": "Nhận báo giá",
+  "bang-gia": "Bảng giá",
+  lich: "Lịch khai giảng",
+};
+
+/** A path on this website, with the word "trang" or "mục" when the sentence already has it. */
 const PATHS = new RegExp(
-  `((?:trang\\s+)?(?<![\\w/.:])/(?:${Object.keys(PAGE_NAMES).join("|")})(?![\\w-])(?:[/?][\\w=&%-]+)*)`,
+  `((?:(?:trang|mục)\\s+)?(?<![\\w/.:])/(?:${Object.keys(PAGE_NAMES).join("|")})(?![\\w-])(?:[/?][\\w=&%-]+)*(?:#[\\w-]+)?)`,
   "gi",
 );
 
@@ -19,10 +28,11 @@ export function AnswerText({ text }: { text: string }) {
     // split() puts every match at an odd position.
     if (index % 2 === 0) return part;
     const href = part.slice(part.indexOf("/"));
-    const page = href.split(/[/?]/)[1].toLowerCase();
+    const page = href.split(/[/?#]/)[1].toLowerCase();
+    const sectionName = SECTION_NAMES[href.split("#")[1]];
     return (
       <Link key={index} href={href} className="font-medium underline">
-        trang {PAGE_NAMES[page]}
+        {sectionName ? `mục ${sectionName}` : `trang ${PAGE_NAMES[page]}`}
       </Link>
     );
   });

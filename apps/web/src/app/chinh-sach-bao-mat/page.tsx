@@ -20,7 +20,7 @@ export default async function PrivacyPage() {
       <PageHeader title="Chính sách bảo mật">
         <p>
           Trang này nói rõ {setting.brandName} nhận thông tin gì từ bạn trên website, dùng để làm gì
-          và giữ ở đâu. Cập nhật ngày 28/12/2026.
+          và giữ ở đâu. Cập nhật ngày 29/12/2026.
         </p>
       </PageHeader>
       <div className="wrap space-y-10 pb-28">
@@ -38,16 +38,19 @@ export default async function PrivacyPage() {
         </Section>
         <Section title="Khi bạn hỏi trong khung chat">
           <p>
-            Câu trả lời do AI của công ty Anthropic (Hoa Kỳ) viết. Để trả lời, website gửi các tin
-            nhắn trong cuộc trò chuyện cho Anthropic. Website tự ẩn những chỗ nhận ra là số điện
-            thoại hoặc email trước khi gửi, nhưng có thể sót, nên bạn đừng viết thông tin riêng vào
-            câu hỏi.
+            Câu trả lời do AI của công ty OpenAI (Hoa Kỳ) viết. Để trả lời, website gửi các tin nhắn
+            trong cuộc trò chuyện cho OpenAI. Website tự ẩn những chỗ nhận ra là số điện thoại hoặc
+            email trước khi gửi, nhưng có thể sót, nên bạn đừng viết thông tin riêng vào câu hỏi.
           </p>
           <p>
-            Website không lưu nội dung trò chuyện. Anthropic có thể lưu trong 30 ngày hoặc lâu hơn
-            nếu quy định của họ hay pháp luật yêu cầu, xem{" "}
-            <a href="https://www.anthropic.com/legal/privacy" className="underline">
-              chính sách của Anthropic
+            Website không lưu nội dung trò chuyện và yêu cầu OpenAI không giữ lại cuộc trò chuyện.
+            OpenAI vẫn có thể lưu nhật ký tối đa 30 ngày để phát hiện việc lạm dụng, hoặc lâu hơn nếu
+            pháp luật yêu cầu, và cho biết không dùng dữ liệu này để huấn luyện AI, xem{" "}
+            <a
+              href="https://developers.openai.com/api/docs/guides/your-data"
+              className="underline"
+            >
+              cách OpenAI giữ dữ liệu
             </a>
             . Khi bạn bấm &quot;Để lại số điện thoại&quot; trong khung chat, thông tin đi thẳng tới{" "}
             {setting.brandName}, không qua AI.

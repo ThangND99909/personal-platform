@@ -13,7 +13,7 @@ export function PhotoStrip({ photos }: { photos: Media[] }) {
         <MediaImage
           key={photo.url}
           media={photo}
-          alt="Ảnh đã chụp"
+          alt="Ảnh giới thiệu"
           sizes="(min-width: 1086px) 760px, 70vw"
           className="size-full object-cover"
         />

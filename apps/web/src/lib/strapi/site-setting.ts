@@ -11,6 +11,8 @@ export type SiteSetting = {
   email?: string | null;
   area?: string | null;
   replyHours?: string | null;
+  /** Set while the website shows drawings instead of photos, so visitors do not take them for the owner's work. */
+  photoNotice?: string | null;
   facebookUrl?: string | null;
   instagramUrl?: string | null;
   seoTitle: string;

@@ -32,6 +32,10 @@
       "type": "string",
       "maxLength": 80
     },
+    "intro": {
+      "type": "text",
+      "maxLength": 220
+    },
     "isMain": {
       "type": "boolean",
       "default": false

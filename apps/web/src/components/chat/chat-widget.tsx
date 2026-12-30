@@ -36,7 +36,8 @@ export function ChatWidget({ brandName, contacts }: Props) {
     const target = opener.current;
     const canFocus =
       target instanceof HTMLElement && target.isConnected && target !== document.body;
-    (canFocus ? target : launcher.current)?.focus();
+    // A link in the chat may just have scrolled the page to a form.
+    (canFocus ? target : launcher.current)?.focus({ preventScroll: true });
   }, [isOpen, wasOpened]);
 
   return (

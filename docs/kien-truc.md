@@ -6,10 +6,10 @@
 Khách ──► Next.js (apps/web) ──► Strapi (apps/cms) ──► Cơ sở dữ liệu
               │                      ▲
               │                      └── Bạn đăng nội dung ở /admin
-              └──► Claude API (chatbot)
+              └──► OpenAI API (chatbot)
 ```
 
-- Trình duyệt chỉ gọi Next.js, kể cả khi tải ảnh. Mã bí mật và khóa Claude API nằm ở máy chủ, không xuống trình duyệt.
+- Trình duyệt chỉ gọi Next.js, kể cả khi tải ảnh. Mã bí mật và khóa OpenAI API nằm ở máy chủ, không xuống trình duyệt.
 - Next.js lưu đệm nội dung bằng `use cache` với một nhãn chung `strapi`. Khi bạn lưu nội dung, Strapi gọi `/api/revalidate` kèm mã bí mật và mọi trang được làm mới, nên các phần liên quan nhau không bao giờ lệch.
 - Nếu Strapi tạm dừng, trang đã lưu vẫn xem được với nội dung gần nhất.
 - Hai ứng dụng có `package.json` và `package-lock.json` riêng. Trang quản trị Strapi dùng React 18 còn Next.js dùng React 19, nên không gộp chung `node_modules`.
@@ -95,7 +95,7 @@ Tên API bằng tiếng Anh, nhãn hiển thị trong trang quản trị bằng 
 
 | Nhãn | API | Trường chính |
 |---|---|---|
-| Loại chụp | `photo-category` | tên, slug, ảnh bìa, mô tả ngắn, thứ tự, là dịch vụ chính |
+| Loại chụp | `photo-category` | tên, slug, ảnh bìa, mô tả ngắn, giới thiệu (hiện khi mở khung cửa ở trang chủ), thứ tự, là dịch vụ chính |
 | Bộ ảnh | `album` | tên, slug, loại chụp, ảnh bìa, các ảnh, địa điểm, ngày, câu chuyện, nổi bật |
 | Gói chụp | `photo-package` | tên, loại chụp, giá hoặc "Liên hệ", danh sách quyền lợi, thứ tự |
 | Khóa học | `course` | tên, slug, dành cho ai, kết quả, nội dung từng buổi, học phí, các đợt khai giảng |
@@ -111,13 +111,15 @@ Tên API bằng tiếng Anh, nhãn hiển thị trong trang quản trị bằng 
 - `lead` không ai đọc được từ bên ngoài. Chỉ máy chủ Next.js, kèm mã `LEAD_SECRET`, được tạo mới, và chỉ người đăng nhập trang quản trị được xem.
 - Người lạ không tự đăng ký tài khoản được. CMS tắt chức năng này mỗi lần khởi động. Người quản lý nội dung được mời trong trang quản trị.
 
+Ảnh nào bị cắt mất phần chính (ví dụ mặt người trong khung cửa ở trang chủ) thì mở ảnh đó trong Thư viện ảnh của Strapi và đặt điểm lấy nét (focal point). Website luôn giữ điểm đó trong khung.
+
 Trang chủ dùng các khối cố định thay vì kéo thả tự do, để nội dung luôn khớp thiết kế. Nếu sau này cần tạo nhiều landing page quảng cáo thì thêm Dynamic Zone.
 
 ## Chatbot
 
 1. Widget gửi tin nhắn tới `/api/chat` trên Next.js.
-2. Máy chủ kiểm tra giới hạn số tin, ẩn số điện thoại và email khách lỡ gõ, rồi ghép lời nhắc hệ thống với gói chụp, khóa học, dịch vụ và câu hỏi thường gặp lấy từ Strapi.
-3. Máy chủ gọi Claude API bằng SDK chính thức và truyền chữ về dần. Phần lời nhắc giống nhau cho mọi khách nên được lưu đệm để giảm chi phí.
+2. Máy chủ kiểm tra giới hạn số tin, ẩn số điện thoại và email khách lỡ gõ, rồi ghép lời nhắc hệ thống với gói chụp, khóa học, dịch vụ và câu hỏi thường gặp lấy từ Strapi, cùng cách đăng ký và quy trình làm việc. Quy trình nằm trong `src/lib/how-it-works.ts`, trang web và chatbot cùng đọc từ đó nên luôn khớp nhau.
+3. Máy chủ gọi OpenAI API bằng SDK chính thức và truyền chữ về dần. Phần lời nhắc giống nhau cho mọi khách nên được lưu đệm để giảm chi phí.
 4. Khách để lại số qua form trong khung chat. Form này gửi thẳng vào `lead`, không đi qua AI, nên số điện thoại nhập ở đó không gửi tới nhà cung cấp mô hình.
 5. Khi chưa có khóa API, AI lỗi hoặc hết hạn mức, khung chat hiện form để lại số, Zalo và nút gọi.
 

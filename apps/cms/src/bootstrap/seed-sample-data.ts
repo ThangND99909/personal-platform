@@ -1,7 +1,6 @@
-import { stat } from 'node:fs/promises';
-import path from 'node:path';
-
 import type { Core } from '@strapi/strapi';
+
+import { SAMPLE_PHOTO_NOTICE, uploadSampleImages, type SampleImage } from './sample-images';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const inDays = (days: number) => new Date(Date.now() + days * DAY_MS).toISOString().slice(0, 10);
@@ -18,40 +17,120 @@ export async function seedSampleData(strapi: Core.Strapi) {
   if ((await strapi.documents('api::photo-category.photo-category').count({})) > 0) return;
 
   strapi.log.info('Adding sample content.');
+
+  // First, so the drawings are never shown as real photos, even if the rest is interrupted.
+  const settings = await strapi.documents('api::site-setting.site-setting').findFirst();
+  if (settings) {
+    await strapi
+      .documents('api::site-setting.site-setting')
+      .update({ documentId: settings.documentId, data: { photoNotice: SAMPLE_PHOTO_NOTICE } });
+  }
+
   const image = await uploadSampleImages(strapi);
 
-  const createCategory = (order: number, name: string, slug: string, summary: string, cover: number, isMain = false) =>
-    strapi
-      .documents('api::photo-category.photo-category')
-      .create({ data: { name, slug, summary, cover, isMain, order } });
-  const wedding = await createCategory(1, 'Ảnh cưới', 'cuoi', 'Ngoại cảnh, studio, ngày cưới', image('hoang-hon-doc'), true);
-  const yearbook = await createCategory(2, 'Kỷ yếu', 'ky-yeu', 'Lớp, nhóm, cá nhân', image('doi-xanh-doc'), true);
-  const couple = await createCategory(3, 'Cặp đôi', 'cap-doi', 'Hẹn hò, kỷ niệm, cầu hôn', image('hong-dat-doc'), true);
-  const family = await createCategory(4, 'Gia đình', 'gia-dinh', 'Tại nhà hoặc ngoài trời', image('cat-vang-doc'), true);
-  await createCategory(5, 'Mẹ bầu và bé', 'me-bau-va-be', '', image('hong-dat-ngang'));
-  await createCategory(6, 'Chân dung, hồ sơ', 'chan-dung', '', image('chieu-tim-ngang'));
-  await createCategory(7, 'Sự kiện', 'su-kien', '', image('xanh-reu-ngang'));
-  await createCategory(8, 'Sản phẩm, thương hiệu', 'san-pham', '', image('cat-vang-ngang'));
+  const createCategory = (data: {
+    order: number;
+    name: string;
+    slug: string;
+    cover: number;
+    summary?: string;
+    intro?: string;
+    isMain?: boolean;
+  }) => strapi.documents('api::photo-category.photo-category').create({ data });
+  const wedding = await createCategory({
+    order: 1,
+    name: 'Ảnh cưới',
+    slug: 'cuoi',
+    cover: image('cuoi-rung-thong'),
+    summary: 'Ngoại cảnh, studio, ngày cưới',
+    intro:
+      'Chụp ngoại cảnh, trong studio hoặc ngay trong ngày cưới. Chưa quen đứng trước ống kính cũng không sao, HDMI gợi ý dáng để hai bạn thấy thoải mái.',
+    isMain: true,
+  });
+  const yearbook = await createCategory({
+    order: 2,
+    name: 'Kỷ yếu',
+    slug: 'ky-yeu',
+    cover: image('ky-yeu-ba-ban'),
+    summary: 'Lớp, nhóm, cá nhân',
+    intro:
+      'Chụp cho cả lớp, nhóm bạn thân hoặc từng người. Lớp cứ kể ý tưởng, trang phục và nơi muốn chụp, HDMI cùng lên kịch bản cho buổi chụp thật vui.',
+    isMain: true,
+  });
+  const couple = await createCategory({
+    order: 3,
+    name: 'Cặp đôi',
+    slug: 'cap-doi',
+    cover: image('cap-doi-pho-co'),
+    summary: 'Hẹn hò, kỷ niệm, cầu hôn',
+    intro:
+      'Một buổi hẹn hò, một ngày kỷ niệm hay lời cầu hôn bất ngờ. Hai bạn cứ dạo chơi, trò chuyện như mọi ngày, HDMI ghi lại những khoảnh khắc tự nhiên.',
+    isMain: true,
+  });
+  const family = await createCategory({
+    order: 4,
+    name: 'Gia đình',
+    slug: 'gia-dinh',
+    cover: image('gia-dinh-dao-choi'),
+    summary: 'Tại nhà hoặc ngoài trời',
+    intro:
+      'Chụp tại nhà hoặc ngoài trời, từ gia đình nhỏ đến đông đủ ông bà, con cháu. Các bé cứ chơi thoải mái, HDMI đợi đúng lúc cả nhà cùng cười.',
+    isMain: true,
+  });
+  await createCategory({ order: 5, name: 'Mẹ bầu và bé', slug: 'me-bau-va-be', cover: image('me-bau-va-be') });
+  await createCategory({ order: 6, name: 'Chân dung, hồ sơ', slug: 'chan-dung', cover: image('chan-dung') });
+  await createCategory({ order: 7, name: 'Sự kiện', slug: 'su-kien', cover: image('su-kien') });
+  await createCategory({ order: 8, name: 'Sản phẩm, thương hiệu', slug: 'san-pham', cover: image('san-pham') });
 
-  const albums = [
-    { name: 'Bộ ảnh cưới mẫu 1', slug: 'bo-anh-cuoi-mau-1', category: wedding, cover: 'hoang-hon-doc', featured: true },
-    { name: 'Lớp mẫu, trường mẫu', slug: 'ky-yeu-mau-1', category: yearbook, cover: 'doi-xanh-ngang' },
-    { name: 'Gia đình mẫu', slug: 'gia-dinh-mau-1', category: family, cover: 'cat-vang-ngang' },
-    { name: 'Bộ ảnh cặp đôi mẫu', slug: 'cap-doi-mau-1', category: couple, cover: 'hong-dat-doc' },
-    { name: 'Nhóm bạn mẫu', slug: 'ky-yeu-mau-2', category: yearbook, cover: 'chieu-tim-doc' },
-    { name: 'Bộ ảnh cưới mẫu 2', slug: 'bo-anh-cuoi-mau-2', category: wedding, cover: 'xanh-reu-ngang' },
+  const albums: { name: string; slug: string; category: { documentId: string }; photos: SampleImage[]; featured?: boolean }[] = [
+    {
+      name: 'Bộ ảnh cưới mẫu 1',
+      slug: 'bo-anh-cuoi-mau-1',
+      category: wedding,
+      photos: ['cuoi-khieu-vu', 'cuoi-binh-minh', 'cuoi-cong-hoa', 'cuoi-rung-thong', 'cuoi-xe-dap'],
+      featured: true,
+    },
+    {
+      name: 'Lớp mẫu, trường mẫu',
+      slug: 'ky-yeu-mau-1',
+      category: yearbook,
+      photos: ['ky-yeu-san-truong', 'ky-yeu-lop-hoc', 'ky-yeu-ba-ban'],
+    },
+    {
+      name: 'Gia đình mẫu',
+      slug: 'gia-dinh-mau-1',
+      category: family,
+      photos: ['gia-dinh-picnic', 'gia-dinh-dao-choi', 'gia-dinh-o-nha'],
+    },
+    {
+      name: 'Bộ ảnh cặp đôi mẫu',
+      slug: 'cap-doi-mau-1',
+      category: couple,
+      photos: ['cap-doi-mua', 'cap-doi-bong-bay', 'cap-doi-pho-co'],
+    },
+    {
+      name: 'Nhóm bạn mẫu',
+      slug: 'ky-yeu-mau-2',
+      category: yearbook,
+      photos: ['ky-yeu-tung-mu', 'ky-yeu-ba-ban', 'ky-yeu-san-truong'],
+    },
+    {
+      name: 'Bộ ảnh cưới mẫu 2',
+      slug: 'bo-anh-cuoi-mau-2',
+      category: wedding,
+      photos: ['cuoi-ao-dai', 'cuoi-bien', 'cuoi-cong-hoa'],
+    },
   ];
-  for (const [index, { category, cover, ...album }] of albums.entries()) {
+  for (const { category, photos, ...album } of albums) {
     await strapi.documents('api::album.album').create({
       status: 'published',
       data: {
         ...album,
         category: category.documentId,
-        cover: image(cover),
-        photos: ['hoang-hon-ngang', 'hong-dat-doc', 'cat-vang-doc', 'doi-xanh-doc', 'chieu-tim-ngang', 'xanh-reu-ngang'].map(image),
-        location: 'Địa điểm mẫu',
-        shotAt: inDays(-30 * (index + 1)),
-        story: 'Nội dung mẫu. Viết hai, ba câu kể về khách và buổi chụp.',
+        cover: image(photos[0]),
+        photos: photos.map(image),
+        location: 'Tranh minh họa',
+        story: 'Nội dung mẫu. Khi có ảnh của bạn, viết hai, ba câu kể về khách và buổi chụp.',
       },
     });
   }
@@ -108,10 +187,10 @@ export async function seedSampleData(strapi: Core.Strapi) {
   const management = await createService(2, 'Phần mềm quản lý', 'Đơn hàng, lịch hẹn, khách hàng, báo cáo.');
   const chatbot = await createService(3, 'Chatbot, tích hợp AI', 'Trả lời khách trên website bằng dữ liệu của bạn.');
 
-  const projects = [
-    { name: 'Dự án mẫu nổi bật', service: management, cover: 'xanh-reu-ngang', featured: true, duration: '6 tuần (mẫu)' },
-    { name: 'Dự án mẫu 2', service: website, cover: 'chieu-tim-ngang' },
-    { name: 'Chatbot của website này', service: chatbot, cover: 'doi-xanh-ngang' },
+  const projects: { name: string; service: { documentId: string }; cover: SampleImage; featured?: boolean; duration?: string }[] = [
+    { name: 'Dự án mẫu nổi bật', service: management, cover: 'man-hinh-quan-ly', featured: true, duration: '6 tuần (mẫu)' },
+    { name: 'Dự án mẫu 2', service: website, cover: 'man-hinh-website' },
+    { name: 'Chatbot của website này', service: chatbot, cover: 'man-hinh-chatbot' },
   ];
   for (const [order, { service, cover, ...data }] of projects.entries()) {
     await strapi.documents('api::project.project').create({
@@ -163,30 +242,30 @@ export async function seedSampleData(strapi: Core.Strapi) {
     data: {
       heroSlides: [
         {
-          image: image('hoang-hon-ngang'),
+          image: image('cuoi-binh-minh'),
           title: 'Chụp ảnh cưới, kỷ yếu.\nDạy AI. Làm phần mềm.',
-          text: 'Xem ảnh đã chụp, lịch khai giảng và các dự án đã làm, rồi chọn cách liên hệ tiện nhất.',
+          text: 'Xem bộ ảnh, lịch khai giảng và các dự án, rồi chọn cách liên hệ tiện nhất.',
           primaryLabel: 'Đặt lịch chụp',
           primaryUrl: '/lien-he',
           secondaryLabel: 'Xem bộ ảnh',
           secondaryUrl: '/chup-anh',
         },
         {
-          image: image('doi-xanh-ngang'),
+          image: image('ky-yeu-san-truong'),
           title: 'Kỷ yếu của lớp bạn',
           text: 'Chụp tại trường, ngoại cảnh hoặc theo chủ đề lớp chọn.',
           primaryLabel: 'Xem ảnh kỷ yếu',
           primaryUrl: '/chup-anh?loai=ky-yeu',
         },
         {
-          image: image('chieu-tim-ngang'),
+          image: image('hoc-ai'),
           title: 'Học dùng AI vào việc thật',
           text: 'Khóa cho người mới, dân văn phòng và người muốn lập trình.',
           primaryLabel: 'Xem lịch khai giảng',
           primaryUrl: '/khoa-hoc-ai#lich',
         },
         {
-          image: image('xanh-reu-ngang'),
+          image: image('phan-mem'),
           title: 'Phần mềm theo cách bạn làm việc',
           text: 'Website, phần mềm quản lý và chatbot cho cửa hàng, công ty nhỏ.',
           primaryLabel: 'Xem dự án',
@@ -198,49 +277,20 @@ export async function seedSampleData(strapi: Core.Strapi) {
         {
           heading: 'Mình là [Tên bạn]',
           body: 'Nội dung mẫu. Viết hai, ba câu giới thiệu: bạn làm nghề này từ khi nào, vì sao vừa cầm máy ảnh vừa viết phần mềm.\n\nThêm một chi tiết đời thường để khách thấy gần gũi trước khi gặp.',
-          image: image('cat-vang-doc'),
+          image: image('nhiep-anh'),
         },
         {
           heading: 'Phong cách',
           body: 'Nội dung mẫu. Mô tả ảnh của bạn trông thế nào: màu, ánh sáng, tạo dáng hay bắt khoảnh khắc.\n\nKhách hợp với bạn là ai, và một buổi chụp với bạn diễn ra ra sao.',
-          image: image('doi-xanh-doc'),
+          image: image('ky-uc'),
         },
       ],
       photoTagline: 'giữ lại những ngày chỉ có một lần',
       courseIntro: 'Lớp nhỏ, thực hành trên việc bạn đang làm.',
-      photoStrip: ['hoang-hon-ngang', 'doi-xanh-ngang', 'hong-dat-ngang', 'cat-vang-ngang'].map(image),
+      photoStrip: [image('cuoi-xe-dap'), image('cap-doi-bong-bay'), image('ky-yeu-tung-mu'), image('gia-dinh-picnic')],
     },
   });
 
   await store.set({ key: 'seeded', value: true });
   strapi.log.info('Sample content added.');
-}
-
-/** Uploads the bundled placeholders and returns a lookup from file name to media id. */
-async function uploadSampleImages(strapi: Core.Strapi) {
-  const folder = path.join(strapi.dirs.app.root, 'src/bootstrap/sample-images');
-  const names = ['hoang-hon', 'doi-xanh', 'chieu-tim', 'cat-vang', 'hong-dat', 'xanh-reu'].flatMap((scene) => [
-    `${scene}-ngang`,
-    `${scene}-doc`,
-  ]);
-
-  const ids = new Map<string, number>();
-  for (const name of names) {
-    const filepath = path.join(folder, `${name}.jpg`);
-    const { size } = await stat(filepath);
-    const [file] = await strapi
-      .plugin('upload')
-      .service('upload')
-      .upload({
-        data: { fileInfo: { name: `mau-${name}.jpg`, alternativeText: 'Ảnh mẫu' } },
-        files: { filepath, originalFilename: `mau-${name}.jpg`, mimetype: 'image/jpeg', size },
-      });
-    ids.set(name, file.id);
-  }
-
-  return (name: string) => {
-    const id = ids.get(name);
-    if (id === undefined) throw new Error(`Unknown sample image "${name}"`);
-    return id;
-  };
 }

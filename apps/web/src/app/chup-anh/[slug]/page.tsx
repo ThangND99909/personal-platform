@@ -8,6 +8,7 @@ import { MediaImage } from "@/components/ui/media-image";
 import { formatMonth } from "@/lib/format";
 import { contactUrl } from "@/lib/services";
 import { getAlbumPhotos, getAlbums } from "@/lib/strapi/content";
+import { getSiteSetting } from "@/lib/strapi/site-setting";
 
 /**
  * An album added after the build is rendered in full on its first visit, then kept. Without this,
@@ -52,7 +53,10 @@ export async function generateMetadata({
 
 export default async function AlbumPage({ params }: PageProps<"/chup-anh/[slug]">) {
   const { album, next } = await findAlbum(params);
-  const photos = await getAlbumPhotos(album.documentId);
+  const [photos, { photoNotice }] = await Promise.all([
+    getAlbumPhotos(album.documentId),
+    getSiteSetting(),
+  ]);
   const facts = [
     ["Loại", album.category?.name],
     ["Địa điểm", album.location],
@@ -69,6 +73,7 @@ export default async function AlbumPage({ params }: PageProps<"/chup-anh/[slug]"
         </p>
         <h1 className="title-1">{album.name}</h1>
         {album.story && <p className="max-w-[58ch] whitespace-pre-line">{album.story}</p>}
+        {photoNotice && <p className="max-w-[58ch] text-ink-soft">{photoNotice}</p>}
         <dl className="flex flex-wrap gap-x-12 gap-y-4 pt-2">
           {facts.map(([label, value]) => (
             <div key={label}>

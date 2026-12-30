@@ -15,6 +15,7 @@ type Props = {
 export function MediaImage({ media, sizes, alt = "", preload, className }: Props) {
   // Originals can be tens of megabytes, so start from Strapi's 2400px version.
   const { url, width, height } = media.formats?.large ?? media;
+  const { focalPoint } = media;
 
   return (
     <Image
@@ -26,6 +27,8 @@ export function MediaImage({ media, sizes, alt = "", preload, className }: Props
       preload={preload}
       fetchPriority={preload ? "high" : undefined}
       className={className}
+      // Where a photo has to be cropped, the point picked by the editor stays in view.
+      style={focalPoint ? { objectPosition: `${focalPoint.x}% ${focalPoint.y}%` } : undefined}
     />
   );
 }

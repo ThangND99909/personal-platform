@@ -11,6 +11,8 @@ type ImageFile = { url: string; width: number; height: number };
 
 export type Media = ImageFile & {
   alternativeText?: string | null;
+  /** Percentages, set by the editor in the media library. */
+  focalPoint?: { x: number; y: number } | null;
   formats?: { large?: ImageFile } | null;
 };
 
@@ -41,6 +43,7 @@ export type PhotoCategory = {
   name: string;
   slug: string;
   summary?: string | null;
+  intro?: string | null;
   isMain: boolean;
   cover?: Media | null;
 };
@@ -122,7 +125,7 @@ export type Faq = {
   useInChatbot: boolean;
 };
 
-const MEDIA_FIELDS = "url,width,height,alternativeText,formats";
+const MEDIA_FIELDS = "url,width,height,alternativeText,focalPoint,formats";
 
 /** Builds a Strapi query string; `media` populates an image with only the fields we use. */
 function query(params: Record<string, string>, ...media: string[]) {

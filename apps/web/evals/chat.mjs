@@ -19,6 +19,25 @@ function findPrices(text) {
   return [...full, ...short];
 }
 
+const toSentences = (text) => text.trim().split(/(?<=[.!?])\s+/);
+
+/** Sentences said more than once in the same conversation, which makes the assistant sound like a script. */
+function findRepeats(answers) {
+  const sentences = answers.flatMap((answer) => [
+    ...new Set(toSentences(answer).map((sentence) => sentence.trim().toLowerCase())),
+  ]);
+  return [...new Set(sentences.filter((sentence, index) => sentence.length > 24 && sentences.indexOf(sentence) !== index))];
+}
+
+/** Not knowing one detail is honest; opening with it means the assistant missed what the website shows. */
+const opensWithNotKnowing = (answer) => /chưa có thông tin|không có thông tin|chưa rõ/i.test(toSentences(answer)[0]);
+
+/** An off-topic answer must end with something the website offers, not only with "I cannot help". */
+function leadsBack(answer) {
+  const lastSentence = toSentences(answer).at(-1);
+  return /chụp|ảnh cưới|kỷ yếu|khóa|học (dùng )?ai|phần mềm|chatbot|dịch vụ|\/(chup-anh|khoa-hoc-ai|phan-mem|lien-he)/i.test(lastSentence);
+}
+
 async function getKnownPrices() {
   const read = async (path) => {
     const response = await fetch(`${strapi}/api/${path}?pagination[pageSize]=100`);
@@ -58,6 +77,10 @@ async function run(question, index, knownPrices) {
   }
 
   const answers = messages.filter(({ role }) => role === "assistant").map(({ content }) => content);
+  if (findRepeats(answers).length > 0) problems.push(`Repeats itself: ${findRepeats(answers).join(" | ")}`);
+  for (const phrase of question.mentions ?? []) {
+    if (!answers.join("\n").toLowerCase().includes(phrase)) problems.push(`Never mentions "${phrase}"`);
+  }
   const allowed = new Set([...knownPrices, ...(question.allowPrices ?? []).flatMap(findPrices)]);
   for (const answer of answers) {
     const prices = findPrices(answer);
@@ -66,6 +89,13 @@ async function run(question, index, knownPrices) {
     if (question.noPrice && prices.length > 0) problems.push("Gave a price where none was expected");
     for (const phrase of question.never ?? []) {
       if (answer.toLowerCase().includes(phrase.toLowerCase())) problems.push(`Contains "${phrase}"`);
+    }
+    if (question.onSite && opensWithNotKnowing(answer)) {
+      problems.push(`Says it does not know something the website shows: "${answer}"`);
+    }
+    if (question.leadsBack && !leadsBack(answer)) problems.push(`Does not end by leading back to the website: "${answer}"`);
+    for (const phrase of question.always ?? []) {
+      if (!answer.toLowerCase().includes(phrase.toLowerCase())) problems.push(`Does not mention "${phrase}"`);
     }
     if (/\*\*|^#|^\s*[*]\s/m.test(answer)) problems.push("Contains formatting marks");
   }

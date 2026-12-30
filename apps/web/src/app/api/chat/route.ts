@@ -42,7 +42,7 @@ function readMessages(body: unknown): ChatMessage[] | null {
     messages.push({ role, content: text.slice(0, MAX_ANSWER_LENGTH) });
   }
 
-  // The API needs a visitor's message first, and there must be a question to answer.
+  // A conversation starts with the visitor, and there must be a question to answer.
   while (messages[0]?.role === "assistant") messages.shift();
   return messages.at(-1)?.role === "user" ? messages : null;
 }

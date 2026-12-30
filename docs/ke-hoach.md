@@ -50,6 +50,7 @@ Xong khi: bạn tự sửa một dòng chữ trong Strapi và thấy nó đổi 
 - [x] Hero tự chuyển ảnh sau 7 giây, chữ trượt nhẹ từ dưới lên; dừng khi khách tự chọn ảnh hoặc bấm nút dừng
 - [x] Nút quay lại đầu trang khi cuộn xuống quá một màn hình
 - [x] Giới thiệu, chụp ảnh, khóa học, phần mềm, nhận xét
+- [x] Khung vòm là cửa sổ: bấm vào thì hai cánh mở ra, bên trong có lời giới thiệu, nút xem bộ ảnh và nút đặt lịch
 - [x] Phần chưa có nội dung tự ẩn
 
 Xong khi: trang chủ giống wireframe, toàn bộ nội dung lấy từ Strapi.
@@ -71,7 +72,7 @@ Xong khi: gửi thử form trên điện thoại, yêu cầu hiện trong Strapi
 - [x] Trả lời dựa trên bảng giá, lịch học, câu hỏi thường gặp trong Strapi; không biết thì mời để lại số
 - [x] Form để lại số ngay trong khung chat
 - [x] Giới hạn số tin, hạn mức chi tiêu, phương án khi AI lỗi
-- [x] Bộ 18 câu hỏi thử và công cụ tự bắt giá bịa
+- [x] Bộ 32 câu hỏi thử và công cụ tự bắt giá bịa
 - [ ] Chạy bộ câu hỏi với AI thật để chọn mô hình (cần khóa API của bạn)
 
 Xong khi: chatbot trả lời đúng bộ câu hỏi thử và không tự bịa giá.
@@ -110,7 +111,7 @@ Xong khi: website chạy trên tên miền của bạn và đã khôi phục th�
 
 **Để bật chatbot và thông báo**
 
-9. Khóa API của Anthropic và mô hình muốn dùng, xem phần chi phí bên dưới.
+9. Khóa API của OpenAI: đã có, đang dùng gpt-6-luna.
 10. Bot Telegram để nhận thông báo khách mới, hoặc chọn kênh khác.
 
 **Trước giai đoạn 7**
@@ -119,16 +120,16 @@ Xong khi: website chạy trên tên miền của bạn và đã khôi phục th�
 
 ## Chi phí AI của chatbot
 
-Ước tính cho 1.000 cuộc trò chuyện, theo giá API của Anthropic lưu ngày 10/12/2026.
+Ước tính cho 1.000 cuộc trò chuyện, theo giá API của OpenAI xem ngày 29/12/2026.
 
 | Mô hình | Giá mỗi 1 triệu token (vào / ra) | Khoảng cho 1.000 cuộc |
 |---|---|---|
-| Claude Opus 5.6 | $4 / $20 | $163 |
-| Claude Sonnet 5.6 | $2 / $10 | $82 |
-| Claude Haiku 5.5 | $0,10 / $0,50 | $4 |
+| gpt-6-luna (đang dùng) | $0,10 / $0,50 | $4 |
+| gpt-6.1-terra | $1 / $5 | $41 |
+| gpt-6.2-sol | $2 / $10 | $82 |
 
-Giả định: mỗi cuộc 6 lượt hỏi đáp, mỗi lượt gửi 4.800 token và nhận 400 token, chưa tính giảm giá nhờ bộ nhớ đệm. Đây vẫn là ước tính, số thật chỉ đo được khi chạy bộ câu hỏi thử với khóa API.
+Giả định: mỗi cuộc 6 lượt hỏi đáp, mỗi lượt gửi 4.800 token và nhận 400 token, chưa tính giảm giá nhờ bộ nhớ đệm. Bộ câu hỏi thử ngày 29/12/2026 với nội dung mẫu tốn ít hơn nhiều: mỗi lượt khoảng 3.000 token vào (gần hết đọc từ bộ nhớ đệm) và 120 token ra. Khi bạn nhập nội dung thật, số này sẽ tăng.
 
-Hạn mức mặc định là 200 câu trả lời mỗi ngày cho cả website. Theo cùng giả định, ngày kín hạn mức tốn khoảng $5,4 với Opus, $2,7 với Sonnet và $0,13 với Haiku. Nên đặt thêm hạn mức chi tiêu hằng tháng trong trang quản lý của Anthropic.
+Hạn mức mặc định là 200 câu trả lời mỗi ngày cho cả website. Theo giả định trên, ngày kín hạn mức tốn khoảng $0,14 với gpt-6-luna. Nên đặt thêm hạn mức chi tiêu hằng tháng trong trang quản lý của OpenAI.
 
-Mặc định dùng Opus 5.6. Tên mô hình nằm trong biến môi trường nên đổi không cần sửa mã. Opus 5.6 yêu cầu Anthropic lưu dữ liệu 30 ngày, trang chính sách bảo mật đã ghi điều này.
+Mặc định dùng gpt-6-luna: trả lời đúng cả 32 câu hỏi thử, trung bình khoảng 1,3 giây mỗi câu. Tên mô hình nằm trong biến môi trường nên đổi không cần sửa mã. OpenAI giữ nhật ký chống lạm dụng tối đa 30 ngày, trang chính sách bảo mật đã ghi điều này.

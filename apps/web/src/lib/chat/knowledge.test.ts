@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { PHOTO_STEPS, SOFTWARE_STEPS } from "@/lib/how-it-works";
 import * as content from "@/lib/strapi/content";
 import { getSiteSetting } from "@/lib/strapi/site-setting";
 
@@ -14,6 +15,7 @@ const returns = <T>(getter: () => Promise<T>, value: unknown) =>
 
 beforeEach(() => {
   returns(getSiteSetting, { brandName: "HDMI" });
+  returns(content.getHomepage, null);
   for (const getter of [
     content.getPhotoCategories,
     content.getPhotoPackages,
@@ -51,5 +53,22 @@ describe("getKnowledge", () => {
     const { text } = await getKnowledge();
     expect(text).toContain("- Hỏi: Có in album không?\n  Đáp: Có.");
     expect(text).not.toContain("Câu nội bộ?");
+  });
+
+  it("knows how to sign up, book and ask for a quote, even with an empty CMS", async () => {
+    const { text } = await getKnowledge();
+    expect(text).toContain("/khoa-hoc-ai#dang-ky (tên, số điện thoại hoặc Zalo, khóa quan tâm, hình thức học)");
+    expect(text).toContain("/lien-he?dich-vu=chup-anh (tên, số điện thoại hoặc Zalo, ngày chụp dự kiến, địa điểm)");
+    expect(text).toContain("/phan-mem#bao-gia");
+  });
+
+  it("knows every step shown on the service pages", async () => {
+    const { text } = await getKnowledge();
+    for (const step of [...PHOTO_STEPS, ...SOFTWARE_STEPS]) expect(text).toContain(`${step.title}: ${step.text}`);
+  });
+
+  it("knows when the photos are stock photos, so it never claims them as the owner's work", async () => {
+    returns(getSiteSetting, { brandName: "HDMI", photoNotice: "Ảnh minh họa từ Pexels." });
+    expect((await getKnowledge()).text).toContain("- Về ảnh trên website: Ảnh minh họa từ Pexels.");
   });
 });

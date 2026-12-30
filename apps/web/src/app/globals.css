@@ -131,7 +131,7 @@
   color: var(--ink);
 }
 
-/* White paper in every theme, used by the chat window. */
+/* White paper in every theme, used by the chat window and the photo windows. */
 @utility tone-paper {
   color-scheme: light;
   --bg: #ffffff;

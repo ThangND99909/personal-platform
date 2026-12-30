@@ -9,7 +9,7 @@ const DEFAULT_SLIDE = {
   id: 0,
   image: null,
   title: "Chụp ảnh cưới, kỷ yếu.\nDạy AI. Làm phần mềm.",
-  text: "Xem ảnh đã chụp, lịch khai giảng và các dự án đã làm, rồi chọn cách liên hệ tiện nhất.",
+  text: "Xem bộ ảnh, lịch khai giảng và các dự án, rồi chọn cách liên hệ tiện nhất.",
   primaryLabel: "Đặt lịch chụp",
   primaryUrl: "/lien-he",
   secondaryLabel: "Xem bộ ảnh",

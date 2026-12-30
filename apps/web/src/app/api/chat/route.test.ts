@@ -6,49 +6,42 @@ vi.mock("@/lib/chat/knowledge", () => ({
   getKnowledge: async () => ({ brandName: "HDMI", text: "- Gói cơ bản; giá: 3.500.000đ" }),
 }));
 
-/** Stands in for the Claude API: nothing in these tests reaches the network. */
-const claude = vi.fn<typeof fetch>();
+/** Stands in for the OpenAI API: nothing in these tests reaches the network. */
+const openai = vi.fn<typeof fetch>();
 
-function answerWith(text: string, stopReason = "end_turn") {
-  const events = [
-    {
-      type: "message_start",
-      message: {
-        id: "msg_test",
-        type: "message",
-        role: "assistant",
-        model: "test-model",
-        content: [],
-        stop_reason: null,
-        stop_sequence: null,
-        usage: { input_tokens: 1, output_tokens: 1 },
-      },
+type Ending = { type: string; status: string; reason?: string };
+const COMPLETED: Ending = { type: "response.completed", status: "completed" };
+
+function answerWith(events: object[], { type, status, reason }: Ending = COMPLETED) {
+  const response = {
+    id: "resp_test",
+    object: "response",
+    model: "test-model",
+    status,
+    output: [],
+    error: status === "failed" ? { code: "server_error", message: "no" } : null,
+    incomplete_details: reason ? { reason } : null,
+    usage: {
+      input_tokens: 1,
+      input_tokens_details: { cached_tokens: 0 },
+      output_tokens: 1,
+      output_tokens_details: { reasoning_tokens: 0 },
+      total_tokens: 2,
     },
-    ...(text
-      ? [
-          { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
-          { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
-          { type: "content_block_stop", index: 0 },
-        ]
-      : []),
-    {
-      type: "message_delta",
-      delta: { stop_reason: stopReason, stop_sequence: null },
-      usage: { output_tokens: 1 },
-    },
-    { type: "message_stop" },
-  ];
-  const body = events
-    .map((event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`)
+  };
+  const body = [...events, { type, response }]
+    .map((event) => `data: ${JSON.stringify(event)}\n\n`)
     .join("");
-  claude.mockImplementation(
+  openai.mockImplementation(
     async () => new Response(body, { headers: { "content-type": "text/event-stream" } }),
   );
 }
 
-/** What was sent to the Claude API. */
-const sentToClaude = async () => {
-  const [url, init] = claude.mock.calls[0];
+const text = (delta: string) => ({ type: "response.output_text.delta", delta });
+
+/** What was sent to the OpenAI API. */
+const sentToOpenAI = async () => {
+  const [url, init] = openai.mock.calls[0];
   return new Request(url, init).json();
 };
 
@@ -57,15 +50,15 @@ let POST: (request: Request) => Promise<Response>;
 
 beforeEach(async () => {
   vi.resetModules();
-  vi.stubGlobal("fetch", claude);
-  vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
-  vi.stubEnv("ANTHROPIC_MODEL", "");
+  vi.stubGlobal("fetch", openai);
+  vi.stubEnv("OPENAI_API_KEY", "test-key");
+  vi.stubEnv("OPENAI_MODEL", "");
   vi.stubEnv("CHAT_DAILY_LIMIT", "");
   for (const method of ["info", "warn", "error"] as const) {
     vi.spyOn(console, method).mockImplementation(() => undefined);
   }
-  claude.mockReset();
-  answerWith("Chào bạn");
+  openai.mockReset();
+  answerWith([text("Chào "), text("bạn")]);
   ({ POST } = await import("./route"));
 });
 
@@ -91,7 +84,7 @@ describe("POST /api/chat", () => {
 
   it("sends the facts from Strapi but never a visitor's phone number or email", async () => {
     await (await ask("Số mình là 0901 234 567, mail lan@example.com")).text();
-    const body = JSON.stringify(await sentToClaude());
+    const body = JSON.stringify(await sentToOpenAI());
     expect(body).toContain("3.500.000đ");
     expect(body).toContain("[số điện thoại đã ẩn]");
     expect(body).not.toMatch(/0901|234 567|lan@example/);
@@ -103,7 +96,9 @@ describe("POST /api/chat", () => {
       content: `Tin ${index}`,
     }));
     await (await post({ messages })).text();
-    const sent = (await sentToClaude()).messages;
+    const sent = (await sentToOpenAI()).input.filter(
+      ({ role }: { role: string }) => role !== "developer",
+    );
     expect(sent.length).toBeLessThanOrEqual(MAX_HISTORY);
     expect(sent[0].role).toBe("user");
     expect(sent.at(-1).content).toBe("Tin 20");
@@ -120,18 +115,18 @@ describe("POST /api/chat", () => {
     ],
   ])("rejects %s", async (_, body) => {
     expect((await post(body)).status).toBe(400);
-    expect(claude).not.toHaveBeenCalled();
+    expect(openai).not.toHaveBeenCalled();
   });
 
   it("rejects calls from other websites", async () => {
     expect((await ask("Chào", { "sec-fetch-site": "cross-site" })).status).toBe(403);
-    expect(claude).not.toHaveBeenCalled();
+    expect(openai).not.toHaveBeenCalled();
   });
 
   it("is unavailable without an API key", async () => {
-    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("OPENAI_API_KEY", "");
     expect((await ask("Chào")).status).toBe(503);
-    expect(claude).not.toHaveBeenCalled();
+    expect(openai).not.toHaveBeenCalled();
   });
 
   it("stops one visitor after 20 questions but still answers others", async () => {
@@ -150,18 +145,49 @@ describe("POST /api/chat", () => {
       statuses.push((await ask("Chào", { "x-forwarded-for": `203.0.113.${last}` })).status);
     }
     expect(statuses).toEqual([200, 200, 503]);
-    expect(claude).toHaveBeenCalledTimes(2);
+    expect(openai).toHaveBeenCalledTimes(2);
   });
 
-  it("reports a failure of the Claude API, so the window can offer the contact form", async () => {
-    claude.mockImplementation(async () =>
-      Response.json({ type: "error", error: { type: "invalid_request_error", message: "no" } }, { status: 400 }),
-    );
+  it("asks OpenAI not to keep the conversation", async () => {
+    await (await ask("Chào")).text();
+    expect((await sentToOpenAI()).store).toBe(false);
+  });
+
+  it.each([
+    [
+      "refuses the request",
+      () =>
+        openai.mockImplementation(async () =>
+          Response.json({ error: { message: "no", type: "invalid_request_error" } }, { status: 400 }),
+        ),
+    ],
+    ["fails before the first word", () => answerWith([], { type: "response.failed", status: "failed" })],
+    ["returns nothing", () => answerWith([])],
+  ])("offers the contact form when OpenAI %s", async (_, fail) => {
+    fail();
     expect((await ask("Chào")).status).toBe(503);
   });
 
-  it("points to the contact form when the assistant declines", async () => {
-    answerWith("", "refusal");
-    expect(await (await ask("Chào")).text()).toContain("Để lại số điện thoại");
+  it("marks an answer that was cut off", async () => {
+    answerWith([text("Gói cơ bản")], {
+      type: "response.incomplete",
+      status: "incomplete",
+      reason: "max_output_tokens",
+    });
+    expect(await (await ask("Chào")).text()).toBe("Gói cơ bản…");
+  });
+
+  it.each([
+    ["the assistant declines", () => answerWith([{ type: "response.refusal.delta", delta: "I can't" }])],
+    [
+      "a safety filter stops the answer",
+      () =>
+        answerWith([], { type: "response.incomplete", status: "incomplete", reason: "content_filter" }),
+    ],
+  ])("points to the contact form when %s", async (_, decline) => {
+    decline();
+    const answer = await (await ask("Chào")).text();
+    expect(answer).toContain("Để lại số điện thoại");
+    expect(answer).not.toContain("I can't");
   });
 });

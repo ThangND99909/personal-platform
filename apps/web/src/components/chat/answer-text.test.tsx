@@ -16,6 +16,14 @@ describe("AnswerText", () => {
     ]);
   });
 
+  it("links to a part of a page and names it", () => {
+    const text = "Điền form tại /khoa-hoc-ai#dang-ky, xem trang /chup-anh#bang-gia.";
+    expect(linksIn(text)).toEqual(["/khoa-hoc-ai#dang-ky", "/chup-anh#bang-gia"]);
+    expect(renderToStaticMarkup(<AnswerText text={text} />).replace(/<[^>]+>/g, "")).toBe(
+      "Điền form tại mục Đăng ký học, xem mục Bảng giá.",
+    );
+  });
+
   it.each([
     "https://example.com/chup-anh",
     "example.com/lien-he",

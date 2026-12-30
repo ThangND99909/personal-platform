@@ -9,6 +9,7 @@ const TYPES: Record<string, Record<string, string>> = {
     email: 'Email',
     area: 'Khu vực nhận chụp',
     replyHours: 'Giờ trả lời tin nhắn',
+    photoNotice: 'Ghi chú ảnh minh họa (xóa khi đã dùng ảnh của bạn)',
     facebookUrl: 'Link Facebook (bắt đầu bằng https://)',
     instagramUrl: 'Link Instagram (bắt đầu bằng https://)',
     seoTitle: 'Tiêu đề trên Google',
@@ -27,7 +28,8 @@ const TYPES: Record<string, Record<string, string>> = {
     slug: 'Đường dẫn',
     cover: 'Ảnh bìa',
     summary: 'Mô tả ngắn',
-    isMain: 'Dịch vụ chính (khung vòm lớn ở trang chủ)',
+    intro: 'Giới thiệu, 2–3 câu (hiện khi khách mở khung cửa ở trang chủ)',
+    isMain: 'Dịch vụ chính (khung cửa lớn ở trang chủ)',
     order: 'Thứ tự (số nhỏ đứng trước)',
   },
   album: {

@@ -16,6 +16,7 @@ export function SiteFooter({ setting }: { setting: SiteSetting }) {
           {setting.tagline && <p>{setting.tagline}</p>}
           {setting.area && <p>{setting.area}</p>}
           {setting.replyHours && <p>{setting.replyHours}</p>}
+          {setting.photoNotice && <p className="text-sm">{setting.photoNotice}</p>}
         </div>
         <FooterList title="Dịch vụ" links={SERVICE_LINKS} />
         <FooterList

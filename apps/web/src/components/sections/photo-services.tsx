@@ -5,6 +5,8 @@ import { MediaImage } from "@/components/ui/media-image";
 import { contactUrl } from "@/lib/services";
 import type { PhotoCategory } from "@/lib/strapi/content";
 
+import { PhotoWindows } from "./photo-windows";
+
 type Props = {
   tagline?: string | null;
   categories: PhotoCategory[];
@@ -16,7 +18,8 @@ export function PhotoServices({ tagline, categories, hasPrices }: Props) {
   const other = categories.filter(({ isMain }) => !isMain);
 
   return (
-    <section id="chup-anh" className="section-y border-t border-line">
+    // Open shutters may reach past the edge of a phone screen.
+    <section id="chup-anh" className="section-y overflow-x-clip border-t border-line">
       <div className="wrap">
         <div className="space-y-4 text-center">
           <h2 className="title-2">Chụp ảnh</h2>
@@ -32,24 +35,20 @@ export function PhotoServices({ tagline, categories, hasPrices }: Props) {
             )}
           </div>
         </div>
-        <CategoryGrid categories={main} shape="arch aspect-2/3" />
-        <CategoryGrid categories={other} shape="aspect-square" />
+        {main.length > 0 && <PhotoWindows categories={main} />}
+        {other.length > 0 && <CategoryTiles categories={other} />}
       </div>
     </section>
   );
 }
 
-function CategoryGrid({ categories, shape }: { categories: PhotoCategory[]; shape: string }) {
-  if (categories.length === 0) return null;
-
+function CategoryTiles({ categories }: { categories: PhotoCategory[] }) {
   return (
     <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-x-5">
       {categories.map(({ documentId, name, slug, summary, cover }) => (
         <li key={documentId}>
           <Link href={`/chup-anh?loai=${slug}`} className="group block no-underline">
-            <div
-              className={`overflow-hidden bg-line transition-transform duration-300 motion-safe:group-hover:-translate-y-1.5 ${shape}`}
-            >
+            <div className="aspect-square overflow-hidden bg-line transition-transform duration-300 motion-safe:group-hover:-translate-y-1.5">
               {cover && (
                 <MediaImage
                   media={cover}

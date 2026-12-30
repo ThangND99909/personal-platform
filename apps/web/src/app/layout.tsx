@@ -52,6 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
+      data-scroll-behavior="smooth"
       data-theme={toTheme(setting.theme)}
       className={`${beVietnam.variable} ${josefin.variable} ${charm.variable}`}
     >

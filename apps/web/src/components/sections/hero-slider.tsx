@@ -106,7 +106,7 @@ export function HeroSlider({ label, children }: Props) {
         if (count < 2 || Math.abs(x) < SWIPE_PX || Math.abs(x) < Math.abs(y)) return;
         choose(x > 0 ? current - 1 : current + 1);
       }}
-      className="relative h-[min(88svh,820px)] min-h-[560px] touch-pan-y overflow-hidden bg-bg-deep text-white"
+      className="relative h-svh min-h-[560px] touch-pan-y overflow-hidden bg-bg-deep text-white"
     >
       <ul ref={list} tabIndex={-1} aria-live={isPlaying ? "off" : "polite"} className="h-full">
         {slides.map((slide, index) => (

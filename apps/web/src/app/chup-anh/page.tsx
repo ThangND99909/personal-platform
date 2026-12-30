@@ -9,24 +9,20 @@ import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { Steps } from "@/components/ui/steps";
+import { PHOTO_STEPS } from "@/lib/how-it-works";
 import { contactUrl } from "@/lib/services";
 import { getAlbums, getFaqs, getPhotoCategories, getPhotoPackages } from "@/lib/strapi/content";
+import { getSiteSetting } from "@/lib/strapi/site-setting";
 
 export const metadata: Metadata = {
   title: "Chụp ảnh cưới, kỷ yếu, gia đình",
-  description: "Bộ ảnh đã chụp, bảng giá và câu hỏi thường gặp về chụp ảnh cưới, kỷ yếu, gia đình.",
+  description: "Bộ ảnh, bảng giá và câu hỏi thường gặp về chụp ảnh cưới, kỷ yếu, gia đình.",
   alternates: { canonical: "/chup-anh" },
 };
 
-const STEPS = [
-  { title: "Trao đổi", text: "Ngày, địa điểm, phong cách bạn thích." },
-  { title: "Giữ lịch", text: "Xác nhận gói và đặt cọc." },
-  { title: "Chụp", text: "Có kế hoạch dự phòng nếu trời mưa." },
-  { title: "Nhận ảnh", text: "Chọn ảnh trên mạng, nhận bản đã chỉnh." },
-];
-
 export default async function PhotographyPage() {
-  const [albums, categories, packages, allFaqs] = await Promise.all([
+  const [{ photoNotice }, albums, categories, packages, allFaqs] = await Promise.all([
+    getSiteSetting(),
     getAlbums(),
     getPhotoCategories(),
     getPhotoPackages(),
@@ -39,8 +35,11 @@ export default async function PhotographyPage() {
 
   return (
     <>
-      <PageHeader title="Bộ ảnh đã chụp">
-        <p>Mỗi bộ là một buổi chụp thật. Chọn loại ảnh bạn quan tâm để xem nhanh hơn.</p>
+      <PageHeader title={photoNotice ? "Bộ ảnh" : "Bộ ảnh đã chụp"}>
+        <p>
+          {photoNotice || "Mỗi bộ là một buổi chụp thật."} Chọn loại ảnh bạn quan tâm để xem nhanh
+          hơn.
+        </p>
       </PageHeader>
 
       <section aria-label="Danh sách bộ ảnh" className="wrap pb-16">
@@ -65,7 +64,7 @@ export default async function PhotographyPage() {
       <section className="section-y border-t border-line">
         <div className="wrap">
           <h2 className="title-2">Từ lúc nhắn tin đến lúc nhận ảnh</h2>
-          <Steps steps={STEPS} />
+          <Steps steps={PHOTO_STEPS} />
         </div>
       </section>
 

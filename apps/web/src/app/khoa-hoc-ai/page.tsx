@@ -8,6 +8,7 @@ import { CoursesData } from "@/components/seo/courses";
 import { ButtonLink } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHeader } from "@/components/ui/page-header";
+import { COURSE_PROMISE } from "@/lib/how-it-works";
 import { getCourses, getFaqs } from "@/lib/strapi/content";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default async function CoursesPage() {
     <>
       <CoursesData courses={courses} />
       <PageHeader title="Học dùng AI vào việc bạn đang làm">
-        <p>Mỗi khóa kết thúc bằng một sản phẩm của chính bạn.</p>
+        <p>{COURSE_PROMISE}</p>
         <div className="flex flex-wrap gap-3.5 pt-2">
           <ButtonLink href="#lich">Xem lịch khai giảng</ButtonLink>
           <OpenChatButton>Hỏi khóa nào hợp với mình</OpenChatButton>
