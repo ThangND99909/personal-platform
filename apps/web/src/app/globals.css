@@ -207,6 +207,60 @@
   }
 }
 
+/* A small flag. --flag holds the picture. */
+@utility flag {
+  width: 1.5rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: var(--flag) center / cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* A <select> with a flag in front of every option. Browsers that cannot do this show their own list. */
+@utility flag-list {
+  @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+    &::picker(select) {
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      max-height: min(20rem, 45dvh);
+      margin-block: 0.5rem;
+      padding: 0.375rem;
+      border: 1.5px solid var(--line);
+      border-radius: 0.5rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+    }
+    & option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      padding-inline: 0.625rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+    }
+    & option::before {
+      @apply flag;
+      content: "";
+    }
+    & option::checkmark {
+      order: 1;
+      margin-left: auto;
+    }
+    & option:is(:hover, :focus-visible) {
+      outline: none;
+      background: color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

@@ -1,5 +1,6 @@
 import type { ChatFailure } from "@/lib/chat/limits";
 import type { DetailName } from "@/lib/lead";
+import type { CountryId } from "@/lib/phone";
 import type { ServiceId } from "@/lib/services";
 
 type Detail = { label: string; placeholder?: string };
@@ -18,6 +19,33 @@ const details: Record<DetailName, Detail> = {
   format: { label: "Hình thức học" },
   kind: { label: "Bạn cần làm gì" },
   deadline: { label: "Thời gian mong muốn", placeholder: "Ví dụ: trong 2 tháng" },
+};
+
+const countries: Record<CountryId, string> = {
+  VN: "Việt Nam",
+  US: "Mỹ",
+  CA: "Canada",
+  AU: "Úc",
+  JP: "Nhật Bản",
+  KR: "Hàn Quốc",
+  TW: "Đài Loan",
+  SG: "Singapore",
+  TH: "Thái Lan",
+  MY: "Malaysia",
+  KH: "Campuchia",
+  LA: "Lào",
+  CN: "Trung Quốc",
+  HK: "Hồng Kông",
+  ID: "Indonesia",
+  PH: "Philippines",
+  IN: "Ấn Độ",
+  GB: "Anh",
+  FR: "Pháp",
+  DE: "Đức",
+  CZ: "Séc",
+  PL: "Ba Lan",
+  NL: "Hà Lan",
+  other: "Nước khác",
 };
 
 const failures: Record<ChatFailure, string> = {
@@ -70,6 +98,8 @@ export const ui = {
     service: "Bạn quan tâm dịch vụ nào?",
     name: "Tên của bạn",
     phone: "Số điện thoại hoặc Zalo",
+    country: "Mã nước",
+    countries,
     message: "Lời nhắn (không bắt buộc)",
     interestedIn: (item: string) => `Mình quan tâm: ${item}.`,
     details,
@@ -82,7 +112,11 @@ export const ui = {
     errors: {
       service: "Chọn một dịch vụ.",
       name: "Nhập tên của bạn.",
-      phone: "Số điện thoại chưa đúng. Ví dụ: 0901 234 567.",
+      phone: (country: CountryId) => {
+        if (country === "VN") return "Số điện thoại chưa đúng. Ví dụ: 0901 234 567.";
+        if (country === "other") return "Nhập số kèm mã nước. Ví dụ: +39 312 345 6789.";
+        return `Số này chưa đúng với nước đã chọn (${countries[country]}).`;
+      },
       consent: "Cần bạn đồng ý để mình được liên hệ lại.",
       tooMany: "Bạn gửi hơi nhiều lần. Vui lòng thử lại sau ít phút hoặc gọi trực tiếp.",
       failed: "Chưa gửi được yêu cầu. Vui lòng thử lại hoặc gọi trực tiếp.",

@@ -53,7 +53,7 @@ export function LeadForm({ service: initial = "chup-anh", about, courses, servic
         const form = new FormData(event.currentTarget);
         startTransition(() => action(form));
       }}
-      className="grid gap-5"
+      className="@container grid gap-5"
     >
       <fieldset>
         <legend className="font-medium">{t.service}</legend>
@@ -77,7 +77,8 @@ export function LeadForm({ service: initial = "chup-anh", about, courses, servic
         </div>
       </fieldset>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      {/* Two columns once the form itself, not the screen, has room for a whole phone number. */}
+      <div className="grid gap-5 @md:grid-cols-2">
         <Field label={t.name} error={state.errors?.name}>
           {(props) => <input {...props} name="name" autoComplete="name" maxLength={80} required />}
         </Field>

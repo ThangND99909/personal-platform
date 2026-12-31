@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { toLang } from "@/i18n/config";
 import { UI } from "@/i18n/ui";
 import { DETAIL_FIELDS, type LeadErrors, type LeadState } from "@/lib/lead";
-import { parsePhone } from "@/lib/phone";
+import { readPhone, toCountry } from "@/lib/phone";
 import { createRateLimiter, getClientIp } from "@/lib/rate-limit";
 import { findService } from "@/lib/services";
 import { createLead } from "@/lib/strapi/leads";
@@ -28,12 +28,13 @@ export async function submitLead(_previous: LeadState, form: FormData): Promise<
   const texts = UI[lang].form.errors;
   const service = findService(read("service", 20));
   const name = read("name", 80);
-  const phone = parsePhone(read("phone", 30));
+  const country = toCountry(read("country", 5));
+  const phone = readPhone(read("phone", 30), country)?.number;
 
   const errors: LeadErrors = {};
   if (!service) errors.service = texts.service;
   if (!name) errors.name = texts.name;
-  if (!phone) errors.phone = texts.phone;
+  if (!phone) errors.phone = texts.phone(country);
   if (!form.get("consent")) errors.consent = texts.consent;
   if (!service || !phone || Object.keys(errors).length > 0) return { status: "error", errors };
 

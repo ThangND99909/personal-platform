@@ -51,13 +51,19 @@ describe("submitLead", () => {
     });
   });
 
+  it("saves a foreign number with the code of the chosen country", async () => {
+    await send({ ...VALID, country: "GB", phone: "07911 123456" });
+    expect(JSON.parse(String(strapi.mock.calls[0][1]?.body)).data.phone).toBe("+447911123456");
+    expect((await send({ ...VALID, country: "FR", phone: "12" })).errors?.phone).toContain("Pháp");
+  });
+
   it("marks requests from the chat window", async () => {
     await send({ ...VALID, channel: "chat" });
     expect(JSON.parse(String(strapi.mock.calls[0][1]?.body)).data.channel).toBe("Khung chat");
   });
 
   it("answers in English but keeps the labels for the owner in Vietnamese", async () => {
-    expect((await send({ ...VALID, lang: "en", phone: "12" })).errors?.phone).toContain("not valid");
+    expect((await send({ ...VALID, lang: "en", phone: "12" })).errors?.phone).toContain("not a valid number");
 
     await send({ ...VALID, lang: "en", phone: "+44 7911 123456" });
     expect(JSON.parse(String(strapi.mock.calls[0][1]?.body)).data).toMatchObject({

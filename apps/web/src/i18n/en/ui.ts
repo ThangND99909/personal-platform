@@ -6,6 +6,33 @@ const services: Ui["services"] = {
   "phan-mem": "Software",
 };
 
+const countries: Ui["form"]["countries"] = {
+  VN: "Vietnam",
+  US: "United States",
+  CA: "Canada",
+  AU: "Australia",
+  JP: "Japan",
+  KR: "South Korea",
+  TW: "Taiwan",
+  SG: "Singapore",
+  TH: "Thailand",
+  MY: "Malaysia",
+  KH: "Cambodia",
+  LA: "Laos",
+  CN: "China",
+  HK: "Hong Kong",
+  ID: "Indonesia",
+  PH: "Philippines",
+  IN: "India",
+  GB: "United Kingdom",
+  FR: "France",
+  DE: "Germany",
+  CZ: "Czechia",
+  PL: "Poland",
+  NL: "Netherlands",
+  other: "Another country",
+};
+
 export const ui: Ui = {
   services,
   courseFormats: { "Trực tuyến": "Online", "Trực tiếp": "In person" },
@@ -47,6 +74,8 @@ export const ui: Ui = {
     service: "Which service do you need?",
     name: "Your name",
     phone: "Phone or Zalo number",
+    country: "Country code",
+    countries,
     message: "Message (optional)",
     interestedIn: (item) => `I am interested in: ${item}.`,
     details: {
@@ -66,7 +95,12 @@ export const ui: Ui = {
     errors: {
       service: "Choose a service.",
       name: "Enter your name.",
-      phone: "This phone number is not valid. Examples: 0901 234 567 or +44 7911 123456.",
+      phone: (country) => {
+        if (country === "VN")
+          return "This is not a valid number in Vietnam. For another country, choose its flag first.";
+        if (country === "other") return "Enter the number with its country code, such as +39 312 345 6789.";
+        return `This is not a valid number in the chosen country (${countries[country]}).`;
+      },
       consent: "Please agree, so I may contact you.",
       tooMany: "You have sent several requests. Please try again in a few minutes, or call me.",
       failed: "Your request could not be sent. Please try again, or call me.",

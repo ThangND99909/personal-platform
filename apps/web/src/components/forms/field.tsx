@@ -1,7 +1,8 @@
 import { useId } from "react";
 
+// 16px or larger keeps iPhones from zooming in, also inside the chat, where the text is smaller.
 const CONTROL =
-  "min-h-12 w-full rounded-lg border-[1.5px] border-line bg-transparent px-3.5 py-2 placeholder:text-ink-soft placeholder:opacity-100 aria-[invalid=true]:border-current";
+  "min-h-12 w-full rounded-lg border-[1.5px] border-line bg-transparent px-3.5 py-2 text-base placeholder:text-ink-soft placeholder:opacity-100 aria-[invalid=true]:border-current";
 
 type Props = {
   label: string;
