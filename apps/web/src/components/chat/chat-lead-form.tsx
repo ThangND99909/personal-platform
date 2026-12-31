@@ -6,6 +6,7 @@ import { submitLead } from "@/app/actions";
 import { ConsentField } from "@/components/forms/consent-field";
 import { Field } from "@/components/forms/field";
 import { PhoneField } from "@/components/forms/phone-field";
+import { Select } from "@/components/forms/pickers";
 import { Button } from "@/components/ui/button";
 import { useLang, useSitePath, useUi } from "@/i18n/client";
 import { localPath } from "@/i18n/config";
@@ -39,7 +40,7 @@ export function ChatLeadForm({ question }: { question?: string }) {
     >
       <Field label={chat.service} error={state.errors?.service}>
         {(props) => (
-          <select {...props} name="service" defaultValue="" required>
+          <Select {...props} name="service" defaultValue="" required>
             <option value="" disabled>
               {chat.chooseService}
             </option>
@@ -48,7 +49,7 @@ export function ChatLeadForm({ question }: { question?: string }) {
                 {services[id]}
               </option>
             ))}
-          </select>
+          </Select>
         )}
       </Field>
       <Field label={t.name} error={state.errors?.name}>

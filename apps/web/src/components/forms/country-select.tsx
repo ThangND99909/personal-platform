@@ -3,6 +3,8 @@ import { useSyncExternalStore } from "react";
 import { useUi } from "@/i18n/client";
 import { COUNTRIES, OTHER, toCountry, type CountryId } from "@/lib/phone";
 
+import { Chevron } from "./pickers";
+
 type Props = { value: CountryId; onChange: (country: CountryId) => void };
 
 const flag = (id: CountryId) =>
@@ -50,9 +52,7 @@ export function CountrySelect({ value, onChange }: Props) {
         className="pointer-events-none absolute inset-y-0 left-0 flex w-15 items-center justify-center gap-1.5 rounded-l-lg border-r-[1.5px] border-line outline-offset-3 outline-head peer-focus-visible:outline-3"
       >
         <span className="flag" />
-        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M1 1l4 4 4-4" />
-        </svg>
+        <Chevron />
       </span>
     </>
   );

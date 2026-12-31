@@ -12,6 +12,7 @@ import { SERVICES, type ServiceId } from "@/lib/services";
 import { ConsentField } from "./consent-field";
 import { Field } from "./field";
 import { PhoneField } from "./phone-field";
+import { DateInput, Select } from "./pickers";
 
 type Props = {
   service?: ServiceId;
@@ -87,26 +88,30 @@ export function LeadForm({ service: initial = "chup-anh", about, courses, servic
           const choices = options[name] ?? [];
           return (
             <Field key={name} label={t.details[name].label}>
-              {(props) =>
-                type === "select" && choices.length > 0 ? (
-                  <select {...props} name={name} defaultValue="">
-                    <option value="">{t.notChosen}</option>
-                    {choices.map(({ value, label }) => (
-                      <option key={value} value={value}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
+              {(props) => {
+                if (type === "date") return <DateInput {...props} name={name} />;
+                if (type === "select" && choices.length > 0) {
+                  return (
+                    <Select {...props} name={name} defaultValue="">
+                      <option value="">{t.notChosen}</option>
+                      {choices.map(({ value, label }) => (
+                        <option key={value} value={value}>
+                          {label}
+                        </option>
+                      ))}
+                    </Select>
+                  );
+                }
+                return (
                   <input
                     {...props}
                     name={name}
-                    type={type === "date" ? "date" : "text"}
+                    type="text"
                     placeholder={t.details[name].placeholder}
                     maxLength={100}
                   />
-                )
-              }
+                );
+              }}
             </Field>
           );
         })}

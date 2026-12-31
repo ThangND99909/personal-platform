@@ -47,7 +47,7 @@ personal-platform/
 │   │       │   ├── layout/       Logo, header, footer
 │   │       │   ├── sections/     Từng khối của trang chủ
 │   │       │   ├── photo/  course/  software/
-│   │       │   ├── forms/        Form liên hệ
+│   │       │   ├── forms/        Form liên hệ, các ô nhập dùng chung
 │   │       │   ├── chat/         Khung chat
 │   │       │   └── seo/          Dữ liệu có cấu trúc
 │   │       ├── i18n/             Chữ tiếng Việt và tiếng Anh, chọn ngôn ngữ
@@ -120,7 +120,7 @@ Mỗi ô chữ có thêm một ô "Tiếng Anh: …" ở cuối form (tên trư�
 
 **Khi có khách gửi form**
 
-1. Khách chọn nước bằng lá cờ, mặc định là Việt Nam. Số điện thoại được kiểm tra theo nước đó ngay trên form, rồi kiểm tra lại ở máy chủ: di động Việt Nam 10 số, số bàn 11 số, nước khác theo số chữ số của nước đó. Số lưu lại đã bỏ khoảng trắng: số Việt Nam bắt đầu bằng `0`, số nước ngoài bắt đầu bằng `+` và mã nước. Danh sách nước nằm trong `src/lib/phone.ts`.
+1. Khách chọn nước bằng lá cờ, mặc định là Việt Nam. Số điện thoại được kiểm tra theo nước đó ngay trên form, rồi kiểm tra lại ở máy chủ: di động Việt Nam 10 số, số bàn 11 số, nước khác theo số chữ số của nước đó. Số lưu lại đã bỏ khoảng trắng: số Việt Nam bắt đầu bằng `0`, số nước ngoài bắt đầu bằng `+` và mã nước. Danh sách nước nằm trong `src/lib/phone.ts`. Trên iPhone, chạm vào đâu trong ô chữ thì con trỏ vào đúng chỗ đó (`src/lib/caret.ts`), vì Safari chỉ tự đưa con trỏ tới đầu hoặc cuối từ.
 2. Yêu cầu được lưu vào Khách liên hệ trước, sau đó mới báo cho bạn qua email và Telegram (kênh nào đã điền trong `.env`). Gửi báo bị lỗi thì yêu cầu vẫn còn trong Strapi.
 
 Ảnh nào bị cắt mất phần chính (ví dụ mặt người trong khung cửa ở trang chủ) thì mở ảnh đó trong Thư viện ảnh của Strapi và đặt điểm lấy nét (focal point). Website luôn giữ điểm đó trong khung.

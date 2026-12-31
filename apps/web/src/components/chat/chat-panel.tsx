@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SiteLink } from "@/components/ui/site-link";
 import { useUi } from "@/i18n/client";
 import { withoutLang } from "@/i18n/config";
+import { placeCaret } from "@/lib/caret";
 import { MAX_QUESTION_LENGTH } from "@/lib/chat/limits";
 import type { ContactLink } from "@/lib/contact-links";
 
@@ -174,6 +175,7 @@ export function ChatPanel({ brandName, contacts, isOpen, onClose }: Props) {
               ref={input}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
+              onClick={placeCaret}
               maxLength={MAX_QUESTION_LENGTH}
               aria-label={t.question}
               placeholder={t.placeholder}
